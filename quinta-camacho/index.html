@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hotel Boutique Quinta Camacho — Bogotá</title>
+<meta name="description" content="Trece habitaciones y un patio verde en la Carrera 12 con calle 68, Quinta Camacho, Bogotá.">
+<style>
+@font-face{font-family:"News";src:url(fonts/newsreader-latin-opsz-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"News";src:url(fonts/newsreader-latin-opsz-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Hanken";src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Hanken";src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{--fern:#1C3126;--fern2:#27442F;--tile:#2C4874;--amber:#E2B064;--stone:#ECE8E1;--stone2:#DDD7CC;--ink:#131A16;--muted:#5E6660}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Hanken",system-ui,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);background:var(--stone);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.serif{font-family:"News",Georgia,serif;font-optical-sizing:auto}
+.banner{background:var(--ink);color:#D9DED8;font-size:13px;text-align:center;padding:8px 16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+
+/* header over hero */
+header{position:absolute;left:0;right:0;top:36px;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px}
+.mark{text-decoration:none;color:#fff;line-height:1.05}
+.mark b{display:block;font-family:"News",serif;font-weight:400;font-size:22px;letter-spacing:.01em}
+.mark span{font-size:12.5px;opacity:.8}
+nav{display:flex;gap:26px;align-items:center}
+nav a.l{color:#fff;text-decoration:none;font-size:15px;opacity:.88;min-height:44px;display:inline-flex;align-items:center}
+nav a.l:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:500 15.5px "Hanken",sans-serif;text-decoration:none;transition:transform .15s ease,background .2s ease;border:0;cursor:pointer}
+.btn:active{transform:scale(.97)}
+.btn.light{background:#fff;color:var(--fern)}
+.btn.light:hover{background:var(--stone)}
+.btn.amber{background:var(--amber);color:var(--ink)}
+.btn.amber:hover{background:#ECC07A}
+.btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1px #fff}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;max-height:980px;overflow:hidden;background:var(--fern);color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,15,.55) 0%,rgba(12,20,15,.05) 32%,rgba(12,20,15,.1) 50%,rgba(12,20,15,.82) 100%)}
+.hero .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:64px}
+.hero h1{font-family:"News",serif;font-weight:300;font-size:clamp(46px,7.4vw,112px);line-height:.98;letter-spacing:-.02em;max-width:12ch}
+.hero h1 em{font-style:italic;font-weight:300;display:block}
+.hero .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:34px}
+.hero p{max-width:440px;font-size:17.5px;opacity:.92}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.score{display:inline-flex;align-items:center;gap:10px;font-size:14px;margin-top:18px;opacity:.9}
+.score b{background:#fff;color:var(--fern);font-weight:500;border-radius:8px 8px 8px 0;padding:3px 8px;font-size:14px}
+.js .hero img{animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .in>*{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.js .hero .in>*:nth-child(2){animation-delay:.25s}
+@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* casa */
+section{padding:120px 0}
+.casa{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
+.casa figure{position:relative}
+.casa figure img{border-radius:220px 220px 6px 6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.casa figcaption{font-size:13.5px;color:var(--muted);margin-top:12px}
+h2{font-family:"News",serif;font-weight:300;font-size:clamp(36px,4.6vw,64px);line-height:1.04;letter-spacing:-.015em}
+h2 em{font-style:italic}
+.lede{font-size:19px;line-height:1.65;margin-top:26px;max-width:52ch;color:#2B332E}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.facts span{font-size:14.5px;padding:8px 14px;border-radius:999px;background:var(--stone2)}
+
+/* patio */
+.patio{background:var(--fern);color:#EEF0EA;padding:0}
+.patio .big{position:relative}
+.patio .big img{width:100%;height:min(86vh,820px);object-fit:cover}
+.patio .txt{display:grid;grid-template-columns:6fr 5fr;gap:70px;padding-top:100px;padding-bottom:120px;align-items:start}
+.patio h2{color:#fff}
+.patio .lede{color:#C9D2CA}
+.patio .inset{margin-top:-260px;position:relative;z-index:2}
+.patio .inset img{border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);aspect-ratio:4/3;object-fit:cover}
+.patio .inset p{font-size:14px;color:#A9B6AC;margin-top:12px}
+
+/* habitaciones: curved strip */
+.rooms{padding:120px 0 100px;overflow:hidden}
+.rooms .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.rooms .head p{max-width:420px;color:var(--muted)}
+.strip{margin-top:60px;outline:none}
+.track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50vw - min(15vw,160px)) 50px;scrollbar-width:none;perspective:1100px;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.card{flex:0 0 min(30vw,320px);scroll-snap-align:center;transform-origin:50% 50%;will-change:transform}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;pointer-events:none;user-select:none}
+.ctrls{display:flex;justify-content:center;gap:10px;margin-top:6px}
+.ctrls button{width:48px;height:48px;border-radius:50%;border:1px solid #BDB6A9;background:transparent;font:400 20px "Hanken";color:var(--ink);cursor:pointer;transition:background .2s,transform .15s}
+.ctrls button:hover{background:var(--stone2)}
+.ctrls button:active{transform:scale(.94)}
+
+/* voces */
+.voces{background:#E3DED4}
+.voces h2{max-width:14ch}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:64px}
+blockquote p{font-family:"News",serif;font-weight:350;font-size:24px;line-height:1.3;letter-spacing:-.005em}
+blockquote footer{font-size:14px;color:var(--muted);margin-top:16px}
+.src{margin-top:52px;font-size:14px;color:var(--muted)}
+
+/* llegar */
+.llegar{display:grid;grid-template-columns:5fr 6fr;gap:80px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 40px;border-top:1px solid #CFC8BB}
+dt,dd{padding:18px 0;border-bottom:1px solid #CFC8BB}
+dt{color:var(--muted);font-size:15px}
+dd{font-size:17px}
+
+/* final */
+.final{background:var(--tile);color:#fff;text-align:center;padding:130px 0}
+.final h2{color:#fff;max-width:16ch;margin:0 auto}
+.final p{opacity:.85;margin:22px auto 0;max-width:46ch}
+.final .acts{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:36px}
+footer.f{background:var(--ink);color:#9EA79F;font-size:14px;padding:34px 0}
+footer.f .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.reveal{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal:not(.on){opacity:0;transform:translateY(28px)}
+
+@media (prefers-reduced-motion:reduce){
+ .js .hero img,.js .hero .in>*{animation:none}
+ .js .reveal:not(.on){opacity:1;transform:none}
+ .card{transform:none!important}
+}
+@media (max-width:880px){
+ .wrap{padding:0 22px}
+ nav a.l{display:none}
+ section{padding:84px 0}
+ .hero .in{padding-bottom:40px}
+ .casa,.patio .txt,.llegar{grid-template-columns:1fr;gap:44px}
+ .casa figure img{border-radius:160px 160px 6px 6px}
+ .patio .big img{height:62vh}
+ .patio .txt{padding-top:70px;padding-bottom:84px}
+ .patio .inset{margin-top:0}
+ .quotes{grid-template-columns:1fr;gap:40px}
+ .card{flex-basis:60vw}
+ .track{padding:20px 20vw 30px;gap:14px;perspective:800px}
+ header{top:58px}
+ dl{gap:0 20px}
+}
+</style>
+</head>
+<body>
+<div class="banner">Concepto de página web por Isabella Naranjo, propuesta para Hotel Boutique Quinta Camacho. No es el sitio oficial.</div>
+
+<header>
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="Hotel Boutique Quinta Camacho, inicio"><b>Quinta Camacho</b><span>Hotel boutique, Bogotá</span></a>
+  <nav aria-label="Principal">
+   <a class="l" href="#casa">La casa</a>
+   <a class="l" href="#patio">El patio</a>
+   <a class="l" href="#habitaciones">Habitaciones</a>
+   <a class="l" href="#llegar">Cómo llegar</a>
+   <a class="btn light" href="https://www.booking.com/hotel/co/boutique-quinta-camacho.es.html">Reservar</a>
+  </nav>
+ </div>
+</header>
+
+<main id="top">
+<div class="hero">
+ <img src="img/patio.jpg" alt="Patio interior del hotel con jardín vertical, lámparas de vidrio y piso de baldosa">
+ <div class="in wrap">
+  <h1>Un patio verde <em>en la Quinta Camacho.</em></h1>
+  <div class="row">
+   <div>
+    <p>Trece habitaciones en una casa de piedra sobre la Carrera 12, con jardín, biblioteca y chimenea en el lobby.</p>
+    <div class="score"><b>8,6</b> en Booking, 848 comentarios</div>
+   </div>
+   <div class="acts">
+    <a class="btn amber" href="https://www.booking.com/hotel/co/boutique-quinta-camacho.es.html">Ver disponibilidad</a>
+    <a class="btn ghost" href="#habitaciones">Ver habitaciones</a>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section id="casa">
+ <div class="wrap casa">
+  <figure class="reveal">
+   <img src="img/fachada.jpg" alt="Fachada de piedra del hotel con reja negra y parasol azul" loading="lazy">
+   <figcaption>Carrera 12 #68-37, Quinta Camacho</figcaption>
+  </figure>
+  <div class="reveal">
+   <h2>Una casa del barrio, <em>no un edificio de hotel.</em></h2>
+   <p class="lede">Una fachada de piedra, una reja con cipreses y adentro un hotel pequeño. Cerca de los restaurantes de la Quinta Camacho y de la Zona G, en una calle tranquila.</p>
+   <div class="facts"><span>13 habitaciones</span><span>Recepción 24 horas</span><span>Desayuno</span><span>Se aceptan mascotas</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="patio" class="patio">
+ <div class="big"><img src="img/patio-mesas.jpg" alt="Mesas de madera y sillas azules bajo el jardín vertical del patio" loading="lazy"></div>
+ <div class="wrap txt">
+  <div class="reveal">
+   <h2>El desayuno se sirve <em>bajo las plantas.</em></h2>
+   <p class="lede">El corazón de la casa es un patio con un muro de helechos, luz natural que entra por la pérgola y un piso de baldosa hidráulica azul y verde. Ahí se desayuna, se trabaja un rato o se espera el taxi.</p>
+  </div>
+  <div class="inset reveal">
+   <img src="img/desayuno.jpg" alt="Mesa de desayuno con jugo de naranja, fruta y café en el patio" loading="lazy">
+   <p>“Muy buen lugar para dormir, calidad y precio. Desayuno rico.” Díaz, en Booking</p>
+  </div>
+ </div>
+</section>
+
+<section id="habitaciones" class="rooms">
+ <div class="wrap head reveal">
+  <h2>Las habitaciones</h2>
+  <p>Todas con baño privado, escritorio, televisión y wifi. Desliza para verlas.</p>
+ </div>
+ <div class="strip" tabindex="0" aria-label="Fotos de habitaciones y zonas comunes; usa las flechas para moverte">
+  <div class="track" id="track">
+   <div class="card"><img src="img/hab-azul.jpg" alt="Habitación con pared azul, cama doble y baño privado" loading="lazy"></div>
+   <div class="card"><img src="img/hab-oliva.jpg" alt="Habitación con pared verde oliva y cuadros" loading="lazy"></div>
+   <div class="card"><img src="img/hab-floral.jpg" alt="Habitación con cubrecama de flores y cortinas doradas" loading="lazy"></div>
+   <div class="card"><img src="img/hab-verde.jpg" alt="Habitación con escritorio y silla verde" loading="lazy"></div>
+   <div class="card"><img src="img/sala.jpg" alt="Sala de estar con mural de bosque y espejo" loading="lazy"></div>
+   <div class="card"><img src="img/lobby.jpg" alt="Lobby con sofás que se abre al patio" loading="lazy"></div>
+  </div>
+ </div>
+ <div class="ctrls"><button type="button" id="prev" aria-label="Foto anterior">←</button><button type="button" id="next" aria-label="Foto siguiente">→</button></div>
+</section>
+
+<section class="voces">
+ <div class="wrap">
+  <h2 class="reveal">Lo que dicen <em>quienes se quedan</em></h2>
+  <div class="quotes">
+   <blockquote class="reveal"><p>“El staff es súper amable, está siempre disponible y te hace sentir en casa.”</p><footer>Huésped en Booking</footer></blockquote>
+   <blockquote class="reveal"><p>“Todo estuvo muy bien, el personal muy amable, muy cordiales, y muy serviciales.”</p><footer>Aramendía, España</footer></blockquote>
+   <blockquote class="reveal"><p>“La ubicación es muy buena, cerca de varios restaurantes y el Royal Center.”</p><footer>Laura, Colombia</footer></blockquote>
+  </div>
+  <p class="src reveal">Comentarios publicados en Booking. Calificación 8,6 sobre 848 comentarios.</p>
+ </div>
+</section>
+
+<section id="llegar">
+ <div class="wrap llegar">
+  <div class="reveal">
+   <h2>Antes de llegar</h2>
+   <p class="lede">Carrera 12 #68-37, Chapinero, Bogotá.</p>
+   <div style="margin-top:28px"><a class="btn amber" href="https://www.google.com/maps/search/?api=1&query=Hotel+Boutique+Quinta+Camacho+Carrera+12+68-37+Bogota">Abrir en Google Maps</a></div>
+  </div>
+  <dl class="reveal">
+   <dt>Check-in</dt><dd>Desde las 2:00 p.m.</dd>
+   <dt>Check-out</dt><dd>Hasta la 1:00 p.m.</dd>
+   <dt>Recepción</dt><dd>Abierta las 24 horas</dd>
+   <dt>Mascotas</dt><dd>Se aceptan perros y gatos</dd>
+   <dt>Parqueadero</dt><dd>El hotel no tiene parqueadero propio</dd>
+  </dl>
+ </div>
+</section>
+
+<section class="final">
+ <div class="wrap reveal">
+  <h2>Ven a quedarte <em>en la Quinta Camacho.</em></h2>
+  <p>Revisa fechas y tarifas para tu próxima visita a Bogotá.</p>
+  <div class="acts">
+   <a class="btn amber" href="https://www.booking.com/hotel/co/boutique-quinta-camacho.es.html">Ver disponibilidad</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="f"><div class="wrap"><span>Hotel Boutique Quinta Camacho, Carrera 12 #68-37, Bogotá</span><span>Concepto por Isabella Naranjo</span></div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+const hdr=document.querySelector('header'),bnr=document.querySelector('.banner');const place=()=>hdr.style.top=bnr.offsetHeight+'px';place();addEventListener('resize',place);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:reduce?'auto':'smooth'})}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// curved strip: each card bends by its distance from the center
+const track=document.getElementById('track'),cards=[...track.children];
+function bend(){
+ if(reduce)return;
+ const mid=track.getBoundingClientRect().left+track.clientWidth/2;
+ cards.forEach(c=>{const r=c.getBoundingClientRect();const d=(r.left+r.width/2-mid)/track.clientWidth;const k=Math.max(-1.4,Math.min(1.4,d*1.5));
+  const a=innerWidth<880?22:34;c.style.transform=`rotateY(${-k*a}deg) translateZ(${-Math.abs(k)*(innerWidth<880?50:90)}px)`;});
+}
+let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(bend)},{passive:true});
+addEventListener('resize',bend);addEventListener('load',()=>{track.scrollLeft=(track.scrollWidth-track.clientWidth)/2-0;bend()});
+const step=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(track).gap);
+document.getElementById('prev').onclick=()=>track.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
+document.getElementById('next').onclick=()=>track.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
+document.querySelector('.strip').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();document.getElementById('next').click()}if(e.key==='ArrowLeft'){e.preventDefault();document.getElementById('prev').click()}});
+// drag with mouse
+let sx,sl,down=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=track.scrollLeft;track.classList.add('drag')});
+addEventListener('pointermove',e=>{if(down)track.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',()=>{if(!down)return;down=false;track.classList.remove('drag');const s=step();track.scrollTo({left:Math.round(track.scrollLeft/s)*s,behavior:'smooth'})});
+bend();
+</script>
+</body>
+</html>
