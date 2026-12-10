@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Juana Gastrobar · Concepto de rediseño</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concepto de rediseño web para Santa Juana Gastrobar, Quinta Camacho, Bogotá.">
+<style>
+html,body{background:#0E0B09;margin:0}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:400;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:500;src:url(fonts/figtree-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--night:#0E0B09;--night2:#17110E;--velvet:#4E1519;--gold:#C9A35C;--gold2:#E3C88F;--cream:#F3EAD9;--blush:#E7C9BF;--muted:#A79A88}
+*{box-sizing:border-box}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--cream);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.banner{background:var(--blush);color:#2A1714;font-size:13px;text-align:center;padding:8px 16px}
+header{position:absolute;left:0;right:0;top:36px;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:16px;padding-bottom:16px}
+.mark{display:flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
+.mark .s{font-family:"Pinyon Script",cursive;font-size:26px;color:var(--gold2);margin-bottom:-6px}
+.mark .j{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:.42em;margin-right:-.42em}
+nav{display:flex;align-items:center;gap:24px;font-size:15px}
+nav a.l{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:#E6DAC6}
+nav a.l:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:2px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--gold);letter-spacing:.02em;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#1B120C}.btn-gold:hover{background:var(--gold2)}
+.btn-line{color:var(--cream)}.btn-line:hover{background:rgba(201,163,92,.14)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+
+.hero{position:relative;min-height:760px;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(14,11,9,.7) 85%),linear-gradient(180deg,rgba(14,11,9,.65) 0%,rgba(14,11,9,0) 30%,rgba(14,11,9,.35) 60%,#0E0B09 100%)}
+.hero .in{position:relative;z-index:2;width:100%;text-align:center;padding:0 24px 72px}
+.hero h1{display:flex;flex-direction:column;align-items:center;line-height:.8}
+.hero h1 .s{font-family:"Pinyon Script",cursive;font-size:clamp(64px,9vw,128px);color:var(--gold2);margin-bottom:-.12em}
+.hero h1 .j{font-size:clamp(60px,10vw,150px);letter-spacing:.32em;margin-right:-.32em}
+.hero p{margin:26px auto 0;max-width:520px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);color:#EADFCB}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .cta{justify-content:center}
+
+.chapter{padding:110px 0}
+.kicker{font-family:"Pinyon Script",cursive;font-size:38px;color:var(--gold2);margin:0 0 6px;line-height:1.1}
+h2{font-size:clamp(40px,5vw,66px);line-height:1.02}
+.lead{font-size:18px;color:#D6CAB6;max-width:540px;margin:18px 0 0}
+
+.casa{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.casa .main img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:2px}
+.casa .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.casa .pair img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.facts{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;border-top:1px solid rgba(201,163,92,.3);padding-top:24px}
+.facts strong{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:40px;line-height:1;color:var(--gold2)}
+.facts span{font-size:15px;color:var(--muted)}
+
+.comer{background:var(--night2)}
+.menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:52px}
+.menu-grid figure{margin:0}
+.menu-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.menu-grid figure:nth-child(even){margin-top:56px}
+.menu-grid figcaption{margin-top:10px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--gold2)}
+.hours{display:flex;flex-wrap:wrap;gap:12px 44px;margin-top:56px;padding-top:26px;border-top:1px solid rgba(201,163,92,.3);font-size:15px;color:#D6CAB6}
+.hours b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;color:var(--cream)}
+
+.eventos{position:relative;background:var(--velvet);overflow:hidden}
+.eventos .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.eventos h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(52px,6.4vw,96px);line-height:1.05;color:var(--gold2)}
+.eventos .lead{color:#EBD7CF}
+.eventos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tags span{border:1px solid rgba(227,200,143,.5);padding:8px 16px;font-size:14px;color:var(--cream)}
+
+.alma{text-align:center}
+.alma blockquote{margin:0 auto;max-width:860px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.4vw,44px);line-height:1.25}
+.alma p.small{margin:20px auto 0;font-size:15px;color:var(--muted)}
+
+.dress{background:var(--night2)}
+.dress .grid{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.dress ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:16px;color:#D6CAB6}
+.dress li{border-top:1px solid rgba(201,163,92,.22);padding:12px 0}
+.dress .note{margin-top:22px;color:var(--gold2);font-weight:500}
+
+.visit .grid{display:grid;grid-template-columns:6fr 5fr;gap:64px;align-items:center}
+.visit ul{list-style:none;margin:28px 0 0;padding:0}
+.visit li{border-top:1px solid rgba(201,163,92,.22);padding:13px 0;display:flex;gap:16px;flex-wrap:wrap}
+.visit li span{width:120px;color:var(--muted);font-size:15px}
+.visit li a{text-underline-offset:4px;text-decoration-color:rgba(243,234,217,.4)}
+.visit img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+footer{padding:40px 0 56px;margin-top:64px;border-top:1px solid rgba(201,163,92,.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--muted)}
+footer a{color:#D6CAB6}
+
+@media (prefers-reduced-motion:no-preference){
+ .hero img{animation:glow 2.4s cubic-bezier(.23,1,.32,1) both}
+ .hero .in>*{animation:rise 1s cubic-bezier(.23,1,.32,1) both}.hero .in>*:nth-child(2){animation-delay:.2s}.hero .in>*:nth-child(3){animation-delay:.35s}
+ @keyframes glow{from{transform:scale(1.08);filter:brightness(.5)}to{transform:none;filter:none}}
+ @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+ .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease-out,transform .8s cubic-bezier(.23,1,.32,1)}
+ .js .reveal.in{opacity:1;transform:none}
+}
+@media (max-width:900px){
+ .wrap{padding:0 20px}
+ nav a.l{display:none}
+ .hero{min-height:640px}
+ .casa,.eventos .grid,.dress .grid,.visit .grid{grid-template-columns:1fr;gap:40px}
+ .menu-grid{grid-template-columns:1fr 1fr}
+ .menu-grid figure:nth-child(even){margin-top:28px}
+ .chapter{padding:76px 0}
+ .dress ul{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="banner">Concepto de rediseño por Isabella Naranjo · propuesta para Santa Juana Gastrobar · no es el sitio oficial</div>
+
+<div style="position:relative">
+<header>
+ <div class="wrap">
+  <a class="mark" href="#top" aria-label="Santa Juana Gastrobar, inicio"><span class="s">Santa</span><span class="j">JUANA</span></a>
+  <nav aria-label="Principal">
+   <a class="l" href="#casa">La casa</a>
+   <a class="l" href="#comer">Comer</a>
+   <a class="l" href="#eventos">Eventos</a>
+   <a class="l" href="#visitanos">Visítanos</a>
+   <a class="btn btn-gold" href="https://www.apparta.co/santa-juana-gastrobar/reservas">Reservar</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero" id="top">
+ <img src="img/cena.jpg" alt="Comensales brindando bajo lámparas de cristal en un salón de Santa Juana">
+ <div class="in">
+  <h1><span class="s">Santa</span><span class="j">JUANA</span></h1>
+  <p>Donde el arte y la gastronomía se fusionan.</p>
+  <div class="cta">
+   <a class="btn btn-gold" href="https://www.apparta.co/santa-juana-gastrobar/reservas">Reservar una mesa</a>
+   <a class="btn btn-line" href="https://menu.tu-mesa.com/santa-juana-gastrobar/6948">Ver la carta</a>
+  </div>
+ </div>
+</section>
+</div>
+
+<section class="chapter" id="casa">
+ <div class="wrap casa">
+  <div>
+   <div class="main reveal"><img src="img/fachada.jpg" alt="Fachada blanca de Santa Juana con su letrero dorado y rejas de hierro"></div>
+   <div class="pair">
+    <img class="reveal" src="img/piano.jpg" alt="Lámpara de cristal sobre un piano rojo en la escalera">
+    <img class="reveal" src="img/salon.jpg" alt="Salón de doble altura con lámpara de araña y cortinas de terciopelo">
+   </div>
+  </div>
+  <div>
+   <p class="kicker">La casa</p>
+   <h2>Una casa Patrimonio Nacional en Quinta Camacho.</h2>
+   <p class="lead">Inspirados en la fortaleza de Juana de Arco, nacimos con un concepto propio: la Artronomía, donde la gastronomía y el arte se encuentran en una experiencia para los sentidos.</p>
+   <div class="facts">
+    <div><strong>7</strong><span>espacios distintos dentro de la casa</span></div>
+    <div><strong>Speakeasy</strong><span>un bar de trufa escondido dentro de la casa</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter comer" id="comer">
+ <div class="wrap">
+  <p class="kicker">Comer</p>
+  <h2>Cocina global, esencia local.</h2>
+  <p class="lead">Un menú en constante evolución, con sabores latinos, italianos y asiáticos. Del brunch a la cena, pasando por tapas y coctelería de autor.</p>
+  <div class="menu-grid">
+   <figure class="reveal"><img src="img/entrana.jpg" alt="Entraña en salsa cremosa con flores"><figcaption>Entraña cartagenera</figcaption></figure>
+   <figure class="reveal"><img src="img/vieiras.jpg" alt="Vieiras servidas en su concha"></figure>
+   <figure class="reveal"><img src="img/tostadas.jpg" alt="Bocados crujientes con flores y ají"></figure>
+   <figure class="reveal"><img src="img/postre.jpg" alt="Postre con caramelo y flor violeta"></figure>
+  </div>
+  <div class="cta" style="margin-top:40px"><a class="btn btn-gold" href="https://menu.tu-mesa.com/santa-juana-gastrobar/6948">Ver la carta completa</a></div>
+  <div class="hours">
+   <div><b>Lunes a sábado</b>7:30 a.m. a 11:00 p.m. · el bar cierra a la 1:00 a.m.</div>
+   <div><b>Domingos y festivos</b>7:30 a.m. a 11:00 p.m.</div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter eventos" id="eventos">
+ <div class="wrap grid">
+  <div>
+   <h2>Creamos momentos, servimos experiencias.</h2>
+   <p class="lead">Eventos privados, empresariales y servicio de catering, de la mano de Opel Eventos, en cualquiera de los espacios de la casa o fuera de ella.</p>
+   <div class="tags"><span>Eventos privados</span><span>Empresariales</span><span>Catering</span><span>Floristería</span></div>
+   <div class="cta"><a class="btn btn-gold" href="https://wa.link/7lv00t">Cotizar mi evento</a></div>
+  </div>
+  <img class="reveal" src="img/velas.jpg" alt="Celebración a la luz de las velas en Santa Juana">
+ </div>
+</section>
+
+<section class="chapter alma">
+ <div class="wrap">
+  <p class="kicker">Nuestra gente</p>
+  <blockquote class="reveal">Nuestro equipo está conformado por personas en proceso de rehabilitación, madres cabeza de familia y talentos creativos que aportan su esencia a cada detalle.</blockquote>
+  <p class="small">Y renovamos nuestro menú cada seis meses.</p>
+ </div>
+</section>
+
+<section class="chapter dress">
+ <div class="wrap grid">
+  <div>
+   <p class="kicker">Antes de venir</p>
+   <h2>Dress code: smart casual.</h2>
+  </div>
+  <div>
+   <ul>
+    <li>Sin ropa de playa</li><li>Sin gorras ni sombreros deportivos</li><li>Sin camisetas deportivas ni sudaderas</li><li>Sin pantalonetas ni shorts</li><li>Sin sandalias ni chanclas de plástico</li>
+   </ul>
+   <p class="note">El acceso es solo para mayores de 21 años.</p>
+  </div>
+ </div>
+</section>
+
+<section class="chapter visit" id="visitanos">
+ <div class="wrap grid">
+  <div>
+   <p class="kicker">Visítanos</p>
+   <h2>Calle 71 #11-51, Quinta Camacho.</h2>
+   <ul>
+    <li><span>Reservas</span><a href="https://www.apparta.co/santa-juana-gastrobar/reservas">Reservar en línea</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.link/7lv00t">Escríbenos</a></li>
+    <li><span>Carta</span><a href="https://menu.tu-mesa.com/santa-juana-gastrobar/6948">Ver la carta</a></li>
+    <li><span>Instagram</span><a href="https://www.instagram.com/santajuanagastrobar/">@santajuanagastrobar</a></li>
+   </ul>
+   <div class="cta"><a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Santa+Juana+Gastrobar+Calle+71+11-51+Bogota">Abrir en Google Maps</a></div>
+  </div>
+  <img class="reveal" src="img/langosta.jpg" alt="Plato de mariscos a la parrilla con salsa">
+ </div>
+ <div class="wrap"><footer><span>Santa Juana Gastrobar · <a href="https://www.instagram.com/entrenos_byjuana/">Bar oculto</a> · <a href="https://www.instagram.com/letsgojuana/">Let's Go Juana</a> · <a href="https://www.instagram.com/opeleventos_/">Opel Eventos</a></span><span>Concepto de rediseño por Isabella Naranjo</span></footer></div>
+</section>
+
+<script>
+document.documentElement.classList.add('js');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:rm?'instant':'smooth',block:'start'});}));
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*100);io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

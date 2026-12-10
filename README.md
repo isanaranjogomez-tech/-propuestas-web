@@ -8,3 +8,4 @@ Conceptos de rediseño web por Isabella Naranjo.
 - `nueve/` — Nueve restaurante
 - `siga/` — siga restaurante · bar
 - `sauvage/` — Sauvage Restaurante & Cocktail Bar
+- `santa-juana/` — Santa Juana Gastrobar
