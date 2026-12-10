@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lavanda Bistro &amp; Wine Bar · Concepto de rediseño</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concepto de rediseño web para Lavanda Bistro & Wine Bar, Quinta Camacho, Bogotá.">
+<link rel="icon" href="img/logo.png">
+<style>
+@font-face{font-family:Gloock;src:url(fonts/gloock-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:500;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:600;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");font-display:swap}
+</style>
+<style>
+html,body{background:#1E1612;margin:0}
+:root{--night:#1E1612;--night2:#2A1F1A;--linen:#F4EEE6;--taupe:#D3BFB3;--plate:#E9C9C1;--wine:#5A2229;--lav:#9A88B5;--ink:#2B1D18;--muted:#6E5A50;--cream:#F1E4D6}
+*{box-sizing:border-box}
+body{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--cream);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;margin:0;letter-spacing:-.01em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+.banner{background:var(--taupe);color:var(--ink);font-size:13px;text-align:center;padding:8px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{width:56px;height:56px}
+.logo span{font-family:Gloock,serif;font-size:20px;line-height:1.05}
+.logo small{display:block;font-family:"Instrument Sans",sans-serif;font-size:12px;color:var(--taupe)}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a.l{text-decoration:none;color:#E6D6C6;min-height:44px;display:inline-flex;align-items:center}
+nav a.l:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease,color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn-plate{background:var(--plate);color:var(--ink)}
+.btn-plate:hover{background:#F3D9D2}
+.btn-line{border-color:rgba(241,228,214,.55);color:var(--cream)}
+.btn-line:hover{background:rgba(241,228,214,.08)}
+.btn-wine{background:var(--wine);color:#FBEFEA}
+.btn-wine:hover{background:#6E2B33}
+:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:40px 0 96px}
+.hero h1{font-size:clamp(46px,6.6vw,88px);line-height:1;color:#FBF1E8}
+.hero p.sub{margin:26px 0 0;max-width:470px;font-size:19px;color:#D9C8B8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.plate{position:relative;aspect-ratio:1;border-radius:50%;background:var(--plate);padding:5.5%;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.plate::before{content:"";position:absolute;inset:2.6%;border-radius:50%;border:2px solid var(--wine);pointer-events:none}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hero .plate{max-width:470px;margin-left:auto}
+.sprig{position:absolute;right:-8px;bottom:6%;font-family:"Instrument Serif",serif;font-style:italic;font-size:22px;color:var(--taupe);background:var(--night);padding:6px 14px;border-radius:999px;border:1px solid rgba(211,191,179,.4)}
+
+/* chapters */
+.chapter{padding:104px 0}
+.light{background:var(--linen);color:var(--ink)}
+.kicker{font-family:"Instrument Serif",serif;font-style:italic;font-size:24px;color:var(--wine);margin:0 0 10px}
+.dark .kicker{color:var(--taupe)}
+h2{font-size:clamp(38px,4.8vw,62px);line-height:1.04}
+.lead{font-size:19px;max-width:520px;margin:20px 0 0}
+.light .lead{color:var(--muted)}
+.dark .lead{color:#D9C8B8}
+
+.cocina{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.table{position:relative;height:620px}
+.table .plate{position:absolute;padding:6%}
+.p1{width:300px;left:2%;top:0;transform:rotate(-4deg)}
+.p2{width:250px;right:4%;top:60px;transform:rotate(5deg)}
+.p3{width:270px;left:22%;top:330px;transform:rotate(-2deg)}
+.p4{width:190px;right:0;top:380px;transform:rotate(7deg)}
+.chef{margin-top:40px;display:flex;gap:20px;align-items:center}
+.chef img{width:120px;height:150px;object-fit:cover;border-radius:999px 999px 8px 8px}
+.chef p{margin:0;font-size:16px;color:var(--muted)}
+.chef strong{display:block;color:var(--ink);font-family:Gloock,serif;font-weight:400;font-size:22px}
+
+.vinos{display:grid;grid-template-columns:6fr 5fr;gap:72px;align-items:center}
+.bottle{position:relative;max-width:420px}
+.bottle img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 14px 14px}
+.bottle figcaption{margin-top:14px;font-size:14px;color:#B9A797}
+.facts{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:22px 32px;border-top:1px solid rgba(211,191,179,.25);padding-top:26px}
+.facts dt{font-family:Gloock,serif;font-size:22px;color:#FBF1E8}
+.facts dd{margin:4px 0 0;font-size:15px;color:#BFAE9F}
+
+.eventos{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.evphotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.evphotos img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+form{background:#fff;border-radius:22px;padding:36px;box-shadow:0 24px 60px rgba(43,29,24,.14)}
+form h3{font-size:30px;color:var(--ink)}
+form p.h{margin:6px 0 22px;color:var(--muted);font-size:15px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend,label{font-size:14px;font-weight:600;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #D8C7BC;background:#fff;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#FBEFEA}
+label{display:block;margin-top:16px}
+input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid #D8C7BC;border-radius:10px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#FDFAF7}
+form .btn{width:100%;margin-top:24px}
+
+.visit{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center}
+.visit img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;filter:grayscale(1) contrast(1.05)}
+.visit ul{list-style:none;padding:0;margin:30px 0 0}
+.visit li{border-top:1px solid rgba(211,191,179,.22);padding:14px 0;display:flex;gap:18px;flex-wrap:wrap}
+.visit li span{width:110px;color:#B9A797;font-size:15px}
+.visit li a{text-decoration:underline;text-decoration-color:rgba(241,228,214,.35);text-underline-offset:4px;min-height:24px}
+footer{padding:44px 0 56px;font-size:14px;color:#9C8A7C;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(211,191,179,.15)}
+
+/* motion */
+@media (prefers-reduced-motion:no-preference){
+ .rise>*{animation:rise .8s cubic-bezier(.23,1,.32,1) both}
+ .rise>*:nth-child(2){animation-delay:.1s}.rise>*:nth-child(3){animation-delay:.2s}.rise>*:nth-child(4){animation-delay:.3s}
+ .hero .plate{animation:spinin 1.4s cubic-bezier(.23,1,.32,1) both}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @keyframes spinin{from{opacity:0;transform:rotate(-12deg) scale(.96)}to{opacity:1;transform:none}}
+ .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.23,1,.32,1)}
+ .js .table .plate.reveal{transform:translateY(-18px) rotate(var(--r0,0deg))}
+ .js .reveal.in{opacity:1;transform:translateY(0)}
+ .js .table .plate.reveal.in{transform:rotate(var(--r,0deg))}
+}
+.p1{--r:-4deg;--r0:-10deg}.p2{--r:5deg;--r0:11deg}.p3{--r:-2deg;--r0:-8deg}.p4{--r:7deg;--r0:13deg}
+
+@media (max-width:860px){
+ .wrap{padding:0 20px}
+ nav a.l{display:none}
+ .hero,.cocina,.vinos,.eventos,.visit{grid-template-columns:1fr;gap:40px}
+ .hero{padding:24px 0 72px}
+ .hero .plate{max-width:340px;margin:0 auto}
+ .chapter{padding:72px 0}
+ .table{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .table .plate{position:relative;width:auto;left:auto;right:auto;top:auto}
+ .vinos .bottle{order:-1;max-width:320px}
+ form{padding:24px}
+ .facts{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="banner">Concepto de rediseño por Isabella Naranjo · propuesta para Lavanda Bistro &amp; Wine Bar · no es el sitio oficial</div>
+
+<div style="background:var(--night)">
+<div class="wrap">
+<header>
+ <a class="logo" href="#top" aria-label="Lavanda Bistro & Wine Bar, inicio"><img src="img/logo.png" alt=""><span>Lavanda<small>Bistro &amp; Wine Bar</small></span></a>
+ <nav aria-label="Principal">
+  <a class="l" href="#cocina">La cocina</a>
+  <a class="l" href="#vinos">Vinos</a>
+  <a class="l" href="#eventos">Eventos privados</a>
+  <a class="l" href="#visitanos">Visítanos</a>
+  <a class="btn btn-plate" href="https://lavanda.precompro.com/">Reservar</a>
+ </nav>
+</header>
+
+<section class="hero" id="top">
+ <div class="rise">
+  <p class="kicker" style="color:var(--taupe)">Bistró íntimo y bar de vinos</p>
+  <h1>Un lugar para tu lista de favoritos.</h1>
+  <p class="sub">Cocina francesa de bistró, una cuidada selección de vinos y una casa con espacio para 55 comensales. Para cenas íntimas, reuniones animadas o eventos privados.</p>
+  <div class="cta">
+   <a class="btn btn-plate" href="https://lavanda.precompro.com/">Reservar una mesa</a>
+   <a class="btn btn-line" href="#eventos">Planear un evento</a>
+  </div>
+ </div>
+ <div class="plate" style="position:relative">
+  <img src="img/fachada.jpg" alt="La entrada de Lavanda de noche, con su farol encendido">
+  <span class="sprig">Cra 10a #67-46</span>
+ </div>
+</section>
+</div>
+</div>
+
+<section class="chapter light" id="cocina">
+ <div class="wrap cocina">
+  <div>
+   <p class="kicker">La cocina</p>
+   <h2>Clásicos de bistró, para compartir sin prisa.</h2>
+   <p class="lead">El menú ofrece clásicos de bistró abundantes, pensados para almuerzos largos y veladas de celebración.</p>
+   <div class="cta"><a class="btn btn-wine" href="https://qr.precompro.com/?source=lavanda.precompro.com">Ver la carta</a></div>
+   <div class="chef">
+    <img src="img/chef.jpg" alt="El chef trabajando en la cocina abierta de Lavanda">
+    <p><strong>David Martínez</strong>Chef de Lavanda</p>
+   </div>
+  </div>
+  <div class="table">
+   <div class="plate p1 reveal"><img src="img/mejillones.jpg" alt="Mejillones en plato rosado"></div>
+   <div class="plate p2 reveal"><img src="img/tarta.jpg" alt="Tarta con helado y miel"></div>
+   <div class="plate p3 reveal"><img src="img/queso.jpg" alt="Queso horneado con tomillo y ají"></div>
+   <div class="plate p4 reveal"><img src="img/maiz.jpg" alt="Mazorcas asadas"></div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter dark" id="vinos" style="background:var(--night2)">
+ <div class="wrap vinos">
+  <div>
+   <p class="kicker">Bar de vinos y tienda</p>
+   <h2>Vinos que saben al lugar de donde vienen.</h2>
+   <p class="lead">Nos enfocamos en productores que logran transmitir el carácter auténtico de su lugar de origen, apostando también por variedades de uva poco comunes que despiertan la curiosidad.</p>
+   <dl class="facts">
+    <div><dt>William Gómez</dt><dd>Sommelier principal</dd></div>
+    <div><dt>Tienda de vino</dt><dd>Llévate a casa la botella que te gustó</dd></div>
+   </dl>
+  </div>
+  <figure class="bottle reveal" style="margin:0">
+   <img src="img/vino.jpg" alt="Botella de vino tinto y copa servida junto a un plato en Lavanda">
+   <figcaption>Una mesa en Lavanda</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="chapter light" id="eventos">
+ <div class="wrap eventos">
+  <div>
+   <p class="kicker">Eventos privados</p>
+   <h2>La casa entera, para tu celebración.</h2>
+   <p class="lead">Lavanda recibe hasta 55 comensales: cenas íntimas, reuniones animadas y eventos privados con la cocina y los vinos de la casa.</p>
+   <div class="evphotos">
+    <img class="reveal" src="img/vela.jpg" alt="Mesa con mantel, vela encendida y plato servido">
+    <img class="reveal" src="img/mesa-plato.jpg" alt="Plato con el logo de lavanda y servilleta de lino">
+   </div>
+  </div>
+  <form id="ev" class="reveal" novalidate>
+   <h3>Cuéntanos tu evento</h3>
+   <p class="h">Te respondemos por WhatsApp con una propuesta.</p>
+   <fieldset>
+    <legend>Tipo de evento</legend>
+    <div class="chips" role="group">
+     <button type="button" class="chip" aria-pressed="true">Cena íntima</button>
+     <button type="button" class="chip" aria-pressed="false">Celebración</button>
+     <button type="button" class="chip" aria-pressed="false">Reunión de trabajo</button>
+     <button type="button" class="chip" aria-pressed="false">Evento privado</button>
+    </div>
+   </fieldset>
+   <label>Fecha aproximada<input name="fecha" placeholder="Ej. viernes 12 de febrero"></label>
+   <label>Número de personas<input name="personas" inputmode="numeric" placeholder="Hasta 55"></label>
+   <label>Tu nombre<input name="nombre" autocomplete="name" placeholder="Nombre y apellido"></label>
+   <button class="btn btn-wine" type="submit">Enviar por WhatsApp</button>
+  </form>
+ </div>
+</section>
+
+<section class="chapter dark" id="visitanos" style="background:var(--night)">
+ <div class="wrap visit">
+  <img class="reveal" src="img/fachada-bn.jpg" alt="Fachada de Lavanda con su toldo a rayas en Quinta Camacho">
+  <div>
+   <p class="kicker">Visítanos</p>
+   <h2>En el corazón de Quinta Camacho.</h2>
+   <ul>
+    <li><span>Dirección</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Lavanda+Bistro+Cra+10a+67-46+Bogota">Carrera 10a #67-46, Bogotá</a></li>
+    <li><span>Reservas</span><a href="https://lavanda.precompro.com/">Reservar en línea</a></li>
+    <li><span>WhatsApp</span><a href="https://wa.me/573102660263">+57 310 266 0263</a></li>
+    <li><span>Instagram</span><a href="https://www.instagram.com/lavandabistro_winebar/">@lavandabistro_winebar</a></li>
+   </ul>
+   <div class="cta"><a class="btn btn-plate" href="https://lavanda.precompro.com/">Reservar una mesa</a></div>
+  </div>
+ </div>
+ <div class="wrap"><footer><span>Lavanda Bistro &amp; Wine Bar · Quinta Camacho, Bogotá</span><span>Concepto de rediseño por Isabella Naranjo</span></footer></div>
+</section>
+
+<script>
+document.documentElement.classList.add('js');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:rm?'instant':'smooth',block:'start'});}));
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*110);io.unobserve(e.target);}}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+let tipo='Cena íntima';
+document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');tipo=c.textContent;}));
+document.getElementById('ev').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const msg=`Hola, quiero cotizar un evento en Lavanda: ${tipo}, fecha ${f.fecha.value||'por definir'}, ${f.personas.value||'?'} personas. Mi nombre es ${f.nombre.value||''}.`;location.href='https://wa.me/573102660263?text='+encodeURIComponent(msg);});
+</script>
+</body>
+</html>
