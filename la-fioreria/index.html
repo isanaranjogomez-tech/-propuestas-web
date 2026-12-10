@@ -43,8 +43,10 @@ nav a.l{text-decoration:none;font-size:15px;color:var(--plum);min-height:44px;di
 .stage.done .end{opacity:1;transform:none;pointer-events:auto}
 .stage.done .hint{opacity:0}
 .art{height:100svh;display:flex;align-items:flex-end;justify-content:center}
-.art svg{height:min(96svh,880px);width:auto;overflow:visible}
-.pc{will-change:transform}
+.scene{position:relative;aspect-ratio:var(--ar);height:min(114svh,1240px)}
+.scene img{position:absolute;display:block;max-width:none;will-change:transform;user-select:none;pointer-events:none}
+.build .stage{background:linear-gradient(180deg,#F9F3EA,#EFE4D5)}
+.scene::before{content:'';position:absolute;left:-100vw;right:-100vw;top:88.4%;bottom:-50vh;background:linear-gradient(180deg,#E3D5C3,#F1E8DC)}
 
 section{padding:120px 0}
 h2{font-family:"Young",serif;font-weight:400;font-size:clamp(34px,4.2vw,56px);line-height:1.08;color:var(--plum)}
@@ -99,7 +101,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .stage .end{margin-top:14px}
  .stage .hint{position:absolute}
  .art{height:auto;align-self:end}
- .art svg{height:62svh}
+ .scene{height:58svh}
  section{padding:84px 0}
  .origen .g,.bodas .grid,.quote,.visita{grid-template-columns:1fr;gap:36px}
  .casa .row,.taller .strip{grid-template-columns:1fr}
@@ -131,7 +133,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="btn line" href="#bodas">Ver bodas y eventos</a>
    </div>
   </div>
-  <div class="art"><svg id="vase" viewBox="0 0 600 780" role="img" aria-label="Ilustración de un frasco que se llena de flores al bajar por la página"></svg></div>
+  <div class="art"><div class="scene" id="scene" style="--ar:1000/1300" role="img" aria-label="Un jarrón de vidrio vacío que se llena de flores al bajar por la página"></div></div>
  </div>
 </div>
 
@@ -222,56 +224,23 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* ---------- line-art bouquet, drawn in the style of their logo ---------- */
-const L='#5B2140', BX=300, BY=640;
-const stem=(x,y,bend=0)=>`<path d="M${BX+(x-BX)*.12} ${BY} Q ${(BX+x)/2+bend} ${(BY+y)/2+40} ${x} ${y}" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`;
-const rose=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${L}" stroke-width="2.2"/>
- <path d="M${x-r*.62} ${y+r*.1} A ${r*.62} ${r*.58} 0 1 1 ${x+r*.55} ${y-r*.25}" fill="none" stroke="${L}" stroke-width="1.6"/>
- <path d="M${x-r*.35} ${y-r*.05} A ${r*.36} ${r*.34} 0 1 1 ${x+r*.3} ${y+r*.18}" fill="none" stroke="${L}" stroke-width="1.5"/>
- <path d="M${x-r*.12} ${y+r*.02} a ${r*.14} ${r*.12} 0 1 1 ${r*.2} ${r*.05}" fill="none" stroke="${L}" stroke-width="1.4"/>`;
-const pom=(x,y,r,f)=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${L}" stroke-width="1.8"/>`;for(let i=0;i<18;i++){const a=i/18*Math.PI*2;s+=`<line x1="${x+Math.cos(a)*r*.3}" y1="${y+Math.sin(a)*r*.3}" x2="${x+Math.cos(a)*r*.86}" y2="${y+Math.sin(a)*r*.86}" stroke="${L}" stroke-width="1.1" stroke-linecap="round"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.2}" fill="${L}"/>`};
-const tiny=(x,y,r,f)=>{let s='';for(let i=0;i<5;i++){const a=i/5*Math.PI*2-Math.PI/2;s+=`<ellipse cx="${x+Math.cos(a)*r*.55}" cy="${y+Math.sin(a)*r*.55}" rx="${r*.45}" ry="${r*.3}" transform="rotate(${a*180/Math.PI} ${x+Math.cos(a)*r*.55} ${y+Math.sin(a)*r*.55})" fill="${f}" stroke="${L}" stroke-width="1.1"/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.2}" fill="#F4C860" stroke="${L}" stroke-width=".8"/>`};
-const spike=(x0,y0,x1,y1,f,n=9)=>{let s=`<path d="M${BX+(x1-BX)*.12} ${BY} Q ${(x0+x1)/2} ${(BY+y1)/2+60} ${x1} ${y1}" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`;for(let i=0;i<n;i++){const t=i/n;const px=x1+(x0-x1)*t*.38,py=y1+(BY-y1)*t*.42;s+=tiny(px+(i%2?13:-13),py,13-i*.6,f)}return s};
-const euc=(x,y,f)=>{let s=stem(x,y,x<BX?-30:30);for(let i=1;i<8;i++){const t=i/8,px=BX+(x-BX)*(.15+t*.85),py=BY+(y-BY)*(.15+t*.85);s+=`<circle cx="${px+(i%2?-14:14)}" cy="${py}" r="${11-i*.4}" fill="${f}" stroke="${L}" stroke-width="1.3"/>`}return s};
-const ball=(x,y,r)=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="#F2C94C" stroke="${L}" stroke-width="1.6"/>`;for(let i=0;i<10;i++){const a=i*2.4,d=r*.55*Math.sqrt(i/10);s+=`<circle cx="${x+Math.cos(a)*d}" cy="${y+Math.sin(a)*d}" r="1.6" fill="${L}"/>`}return s};
-const cup=(x,y,r,f)=>`<path d="M${x-r} ${y-r*.2} Q ${x-r*.9} ${y+r} ${x} ${y+r*.9} Q ${x+r*.9} ${y+r} ${x+r} ${y-r*.2} Q ${x+r*.5} ${y-r*.9} ${x} ${y-r*.35} Q ${x-r*.5} ${y-r*.9} ${x-r} ${y-r*.2}Z" fill="${f}" stroke="${L}" stroke-width="1.7"/><path d="M${x-r*.4} ${y+r*.1} Q ${x} ${y-r*.2} ${x+r*.4} ${y+r*.1}" fill="none" stroke="${L}" stroke-width="1.3"/>`;
-const leaf=(x,y,a,f)=>`<path d="M${x} ${y} q 26 -22 52 0 q -26 22 -52 0z" fill="${f}" stroke="${L}" stroke-width="1.4" transform="rotate(${a} ${x} ${y})"/>`;
-
-const P=[ // [from, svg] back to front
- ['l', euc(138,330,'#B8CDB4')],
- ['r', euc(474,296,'#B8CDB4')],
- ['t', spike(300,640,296,112,'#C9B6E4',10)],
- ['r', spike(445,640,458,286,'#F4C3B4',7)],
- ['tr',stem(440,236,22)+ball(440,236,17)+stem(396,178,10)+ball(396,178,14)],
- ['l', stem(168,412,-20)+tiny(150,402,17,'#FFFFFF')+tiny(178,384,15,'#FFFFFF')+tiny(188,420,14,'#FFFFFF')+tiny(158,432,13,'#FFFFFF')],
- ['t', stem(300,246,-6)+cup(300,246,38,'#F6D3DA')],
- ['tl',stem(192,306,-20)+leaf(205,372,-160,'#A9C2A4')+pom(192,306,46,'#F3C9D6')],
- ['r', stem(420,396,15)+leaf(408,440,-20,'#A9C2A4')+cup(420,396,42,'#D9C8F0')],
- ['r', stem(362,332,12)+rose(362,332,54,'#F2B3C0')],
- ['l', stem(248,356,-10)+rose(248,356,60,'#F09A7E')],
- ['t', stem(306,420,0)+pom(306,420,40,'#FCE3E9')]
-];
-const jar=`<g>
- <path d="M220 470 Q 216 452 236 448 L 364 448 Q 384 452 380 470 L 380 478 Q 404 500 408 540 L 408 726 Q 408 760 372 762 L 228 762 Q 192 760 192 726 L 192 540 Q 196 500 220 478 Z" fill="rgba(255,255,255,.5)" stroke="${L}" stroke-width="2.4"/>
- <path d="M196 586 Q 300 600 404 586" fill="none" stroke="${L}" stroke-width="1.4" stroke-dasharray="2 6" stroke-linecap="round"/>
- <path d="M226 446 L 226 430 Q 226 420 236 420 L 364 420 Q 374 420 374 430 L 374 446" fill="none" stroke="${L}" stroke-width="2.4"/>
- <line x1="226" y1="433" x2="374" y2="433" stroke="${L}" stroke-width="1.4"/>
- <path d="M214 560 L 214 700" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>
- <path d="M222 462 Q 300 474 378 462 M222 468 Q 300 480 378 468" fill="none" stroke="${L}" stroke-width="1.4"/>
- <path d="M372 470 q 18 10 10 34 M376 470 q 26 4 30 26" fill="none" stroke="${L}" stroke-width="1.5" stroke-linecap="round"/>
-</g>`;
-const svg=document.getElementById('vase');
-svg.innerHTML=P.map((p,i)=>`<g class="pc" data-f="${p[0]}" id="pc${i}">${p[1]}</g>`).join('')+jar;
-const FROM={l:[-640,60,-38],r:[640,60,38],t:[0,-760,14],tl:[-560,-620,-30],tr:[560,-620,30]};
-const pcs=[...svg.querySelectorAll('.pc')];
+const LAYERS=[{"id": "bg", "x": 268.46153846153845, "y": 730.0, "w": 503.07692307692304, "h": 497.6923076923077, "from": null}, {"id": "p0", "x": 221.53846153846152, "y": 591.5384615384615, "w": 363.8461538461538, "h": 569.2307692307692, "from": "l"}, {"id": "p1", "x": 406.9230769230769, "y": 556.9230769230769, "w": 403.8461538461538, "h": 587.6923076923076, "from": "r"}, {"id": "p2", "x": 440.0, "y": 186.15384615384616, "w": 119.23076923076923, "h": 960.7692307692307, "from": "t"}, {"id": "p3", "x": 426.15384615384613, "y": 416.15384615384613, "w": 348.46153846153845, "h": 730.0, "from": "r"}, {"id": "p4", "x": 414.6153846153846, "y": 322.3076923076923, "w": 323.07692307692304, "h": 840.0, "from": "tr"}, {"id": "p5", "x": 227.69230769230768, "y": 671.5384615384615, "w": 349.2307692307692, "h": 489.2307692307692, "from": "l"}, {"id": "p6", "x": 331.53846153846155, "y": 680.0, "w": 143.07692307692307, "h": 80.76923076923076, "from": "l"}, {"id": "p7", "x": 536.9230769230769, "y": 681.5384615384615, "w": 142.3076923076923, "h": 84.61538461538461, "from": "r"}, {"id": "p8", "x": 397.6923076923077, "y": 406.15384615384613, "w": 142.3076923076923, "h": 755.3846153846154, "from": "t"}, {"id": "p9", "x": 233.07692307692307, "y": 483.8461538461538, "w": 338.46153846153845, "h": 667.6923076923076, "from": "tl"}, {"id": "p10", "x": 434.6153846153846, "y": 583.8461538461538, "w": 314.6153846153846, "h": 556.1538461538462, "from": "r"}, {"id": "p11", "x": 465.38461538461536, "y": 463.07692307692304, "w": 258.46153846153845, "h": 673.0769230769231, "from": "r"}, {"id": "p12", "x": 468.46153846153845, "y": 376.15384615384613, "w": 131.53846153846155, "h": 782.3076923076923, "from": "tl"}, {"id": "p13", "x": 274.6153846153846, "y": 519.2307692307692, "w": 270.0, "h": 617.6923076923076, "from": "l"}, {"id": "p14", "x": 456.9230769230769, "y": 652.3076923076923, "w": 147.69230769230768, "h": 486.9230769230769, "from": "t"}, {"id": "fg", "x": 356.15384615384613, "y": 726.9230769230769, "w": 287.6923076923077, "h": 444.6153846153846, "from": null}];const DIR='ramo/',W=1000,H=1300,PX=500,PY=742,SPAN=.72,DUR=.2,LABELS=null,STEP=null,START='',END='';
+const FROM={l:[-950,40,-28],r:[950,40,28],t:[0,-1150,8],tl:[-850,-950,-24],tr:[850,-950,24]};
 const ease=t=>1-Math.pow(1-t,3);
-const build=document.getElementById('build'),stage=document.getElementById('stage');
+const scene=document.getElementById('scene'),build=document.getElementById('build'),stage=document.getElementById('stage');
+const imgs=LAYERS.map(l=>{const im=new Image();im.src=DIR+l.id+'.webp';im.alt='';im.decoding='async';im.draggable=false;
+ Object.assign(im.style,{left:l.x/W*100+'%',top:l.y/H*100+'%',width:l.w/W*100+'%',transformOrigin:`${(PX-l.x)/l.w*100}% ${(PY-l.y)/l.h*100}%`});
+ if(l.from)im.style.opacity=0;scene.appendChild(im);return [im,l]});
+const pcs=imgs.filter(([im,l])=>l.from);
+let lastLabel='';
 function frame(){
  let P0=1;
  if(!reduce){const r=build.getBoundingClientRect();P0=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));}
- const n=pcs.length;
- pcs.forEach((g,i)=>{const st=.04+i*(.7/n),t=Math.min(1,Math.max(0,(P0-st)/.2)),e=ease(t),[dx,dy,da]=FROM[g.dataset.f];
-  g.setAttribute('transform',`translate(${dx*(1-e)} ${dy*(1-e)}) rotate(${da*(1-e)} ${BX} ${BY})`);g.style.opacity=t>0?1:0;});
+ const k=scene.clientWidth/W,n=pcs.length;let label=START;
+ pcs.forEach(([im,l],i)=>{const st=.03+i*(SPAN/n),t=Math.min(1,Math.max(0,(P0-st)/DUR)),e=ease(t),[dx,dy,da]=FROM[l.from];
+  im.style.transform=t>=1?'none':`translate(${(dx*k*(1-e)).toFixed(1)}px,${(dy*k*(1-e)).toFixed(1)}px) rotate(${(da*(1-e)).toFixed(2)}deg)`;im.style.opacity=t>0?1:0;if(t>0&&LABELS)label=LABELS[i];});
+ if(P0>.9)label=END;
+ if(STEP&&label!==lastLabel){STEP.textContent=label;lastLabel=label}
  stage.classList.toggle('done',P0>.9);
 }
 addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();

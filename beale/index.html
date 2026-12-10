@@ -43,7 +43,9 @@ nav a.l{text-decoration:none;font-size:15px;color:#F4DCD6;min-height:44px;displa
 .end{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s;pointer-events:none}
 .stage.done .end{opacity:1;transform:none;pointer-events:auto}
 .art{height:100svh;display:flex;align-items:center;justify-content:center}
-.art svg{width:min(56vw,760px);height:auto;overflow:visible}
+.scene{position:relative;aspect-ratio:var(--ar);height:min(86svh,760px)}
+.scene img{position:absolute;display:block;max-width:none;will-change:transform;user-select:none;pointer-events:none}
+
 
 section{padding:120px 0}
 h2{font-family:"Italiana",serif;font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;color:var(--red)}
@@ -92,7 +94,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .step{margin-top:10px}
  .end{margin-top:12px}
  .art{height:auto;align-self:center}
- .art svg{width:96vw}
+ .scene{height:auto;width:96vw}
  section{padding:84px 0}
  .duo .g,.noel .g,.visita .g{grid-template-columns:1fr;gap:36px}
  .tres .row{grid-template-columns:1fr}
@@ -125,7 +127,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <a class="btn ghost" href="#carta">Ver brunch y pastelería</a>
    </div>
   </div>
-  <div class="art"><svg id="cake" viewBox="0 0 600 600" role="img" aria-label="Ilustración de un merengón-pavlova que se arma sobre un pedestal rosado al bajar por la página"></svg></div>
+  <div class="art"><div class="scene" id="scene" style="--ar:1" role="img" aria-label="Un merengón-pavlova que se arma sobre un pedestal rosado al bajar por la página"></div></div>
  </div>
 </div>
 
@@ -197,52 +199,23 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
-/* ---------- merengón-pavlova, built piece by piece ---------- */
-const svg=document.getElementById('cake');
-const defs=`<defs>
- <linearGradient id="mer" x1="0" x2="1"><stop offset="0" stop-color="#F3E3CC"/><stop offset=".45" stop-color="#FFF9F0"/><stop offset="1" stop-color="#E9D4B6"/></linearGradient>
- <linearGradient id="gld" x1="0" x2="1"><stop offset="0" stop-color="#B8913E"/><stop offset=".5" stop-color="#F0D58F"/><stop offset="1" stop-color="#B08636"/></linearGradient>
- <radialGradient id="cr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1E4D2"/></radialGradient>
- <linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#D98C95"/><stop offset=".5" stop-color="#F2B9BE"/><stop offset="1" stop-color="#CF7F89"/></linearGradient>
-</defs>`;
-// stand: static
-let stand=`<ellipse cx="300" cy="560" rx="120" ry="20" fill="#4A0B09" opacity=".35"/>
- <path d="M190 548 Q 300 520 410 548 Q 300 576 190 548Z" fill="url(#pk)"/>
- <path d="M268 450 L 258 540 Q 300 552 342 540 L 332 450Z" fill="url(#pk)"/>
- <ellipse cx="300" cy="448" rx="232" ry="50" fill="#C9727E"/>
- <ellipse cx="300" cy="440" rx="232" ry="50" fill="url(#pk)"/>`;
-for(let i=0;i<40;i++){const a=i/40*Math.PI*2,x=300+Math.cos(a)*232,y=444+Math.sin(a)*50;stand+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="#F6C9CD" stroke="#C26F7B" stroke-width="1"/>`}
-const P=[]; const add=(f,s,label)=>P.push([f,s,label]);
-add('l',`<ellipse cx="300" cy="434" rx="180" ry="38" fill="#9C7431"/><ellipse cx="300" cy="429" rx="180" ry="38" fill="url(#gld)"/>`,'Primero, la base dorada.');
-add('r',`<path d="M140 380 L 140 420 Q 300 470 460 420 L 460 380Z" fill="url(#mer)"/><ellipse cx="300" cy="380" rx="160" ry="34" fill="#FFF8EE"/><ellipse cx="300" cy="380" rx="120" ry="22" fill="#F7EBDA"/>`,'Después, el disco de merengue.');
-const drop=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0 C -24 0 -26 -26 -6 -42 C -2 -46 -1 -52 0 -58 C 2 -50 4 -46 8 -42 C 26 -26 24 0 0 0Z" fill="url(#cr)" stroke="#E6D3BB" stroke-width="1.2"/><path d="M-12 -10 C -14 -22 -6 -32 0 -38" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".9"/></g>`;
-const ring=[];for(let i=0;i<14;i++){const a=i/14*Math.PI*2;ring.push([300+Math.cos(a)*134,380+Math.sin(a)*24,a])}
-ring.sort((p,q)=>p[1]-q[1]).forEach(([x,y],i)=>add(i%2?'tl':'tr',drop(x,y+4,1.28),'Luego, los pétalos de crema, uno por uno.'));
-add('t',drop(268,378,1.15)+drop(332,380,1.15)+drop(300,368,1.3),'Crema también en el centro.');
-const straw=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 -26 C 18 -26 22 -6 12 10 C 6 20 2 24 0 26 C -2 24 -6 20 -12 10 C -22 -6 -18 -26 0 -26Z" fill="#D7303A"/><path d="M0 -18 C 10 -18 12 -4 6 8 C 3 14 1 16 0 17 C -1 16 -3 14 -6 8 C -12 -4 -10 -18 0 -18Z" fill="#F39A97"/><path d="M0 -14 L 0 12" stroke="#FFF1EE" stroke-width="2" stroke-linecap="round"/>${[[-7,-4],[7,-4],[-4,6],[4,6],[-8,-14],[8,-14]].map(([a,b])=>`<ellipse cx="${a}" cy="${b}" rx="1.4" ry="2.2" fill="#F7D36A"/>`).join('')}</g>`;
-const rasp=(x,y)=>{let s=`<g transform="translate(${x} ${y})">`;[[0,0],[-7,-4],[7,-4],[-5,6],[5,6],[0,-9],[-9,3],[9,3],[0,10]].forEach(([a,b])=>s+=`<circle cx="${a}" cy="${b}" r="6.2" fill="#C21F48" stroke="#8E1132" stroke-width="1"/><circle cx="${a-1.6}" cy="${b-1.8}" r="1.6" fill="#F27D98"/>`);return s+'</g>'};
-const blue=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="10" fill="#2C3764"/><circle r="10" fill="none" stroke="#5B6799" stroke-width="1"/><circle cx="-3" cy="-3" r="2.6" fill="#7C88B8" opacity=".8"/><path d="M-3 0 L3 0 M0 -3 L0 3" stroke="#121833" stroke-width="1.4"/></g>`;
-const black=(x,y)=>{let s=`<g transform="translate(${x} ${y})">`;[[0,0],[-6,-5],[6,-5],[-6,5],[6,5],[0,-10],[0,10]].forEach(([a,b])=>s+=`<circle cx="${a}" cy="${b}" r="5.6" fill="#2A1230"/><circle cx="${a-1.3}" cy="${b-1.5}" r="1.4" fill="#7A5A86"/>`);return s+'</g>'};
-[[straw(262,360,-18),'Ahora, los frutos rojos.'],[blue(232,384)],[rasp(300,352)],[straw(338,364,22)],[black(368,380)],[blue(322,392)],[rasp(250,394)],[straw(300,384,4)],[blue(352,398)],[black(278,402)],[blue(206,396)],[rasp(392,396)]].forEach(([s,l],i)=>add(i%2?'tl':'tr',`<g transform="translate(300 380) scale(1.32) translate(-300 -388)">${s}</g>`,l||'Ahora, los frutos rojos.'));
-let ros=`<path d="M318 330 Q 352 300 396 296" fill="none" stroke="#4D6A47" stroke-width="3" stroke-linecap="round"/>`;
-for(let i=1;i<9;i++){const t=i/9,x=318+78*t,y=330-34*t+t*t*0;ros+=`<path d="M${x} ${y} q ${-4} ${-10} ${-2} ${-16}" fill="none" stroke="#5E7F57" stroke-width="2.6" stroke-linecap="round"/><path d="M${x} ${y} q ${10} ${2} ${15} ${8}" fill="none" stroke="#4D6A47" stroke-width="2.6" stroke-linecap="round"/>`}
-add('r',ros,'Un toque de romero.');
-let gold='';[[250,330],[320,316],[356,352],[226,366],[290,338],[384,370],[300,300]].forEach(([x,y],i)=>gold+=`<path d="M${x} ${y-6} L ${x+4} ${y} L ${x} ${y+6} L ${x-4} ${y}Z" fill="#F3D88E" transform="rotate(${i*23} ${x} ${y})"/>`);
-add('t',gold,'Y oro, para terminar.');
-svg.innerHTML=defs+stand+P.map((p,i)=>`<g class="pc" data-f="${p[0]}">${p[1]}</g>`).join('');
-const FROM={l:[-700,0,-20],r:[700,0,20],t:[0,-640,0],tl:[-260,-620,-40],tr:[260,-620,40]};
-const pcs=[...svg.querySelectorAll('.pc')];
+const LAYERS=[{"id": "bg", "x": 99.23076923076923, "y": 560.0, "w": 801.5384615384615, "h": 393.07692307692304, "from": null}, {"id": "p0", "x": 193.84615384615384, "y": 551.5384615384615, "w": 612.3076923076923, "h": 140.76923076923077, "from": "l"}, {"id": "p1", "x": 233.84615384615384, "y": 493.8461538461538, "w": 532.3076923076923, "h": 152.3076923076923, "from": "r"}, {"id": "p2", "x": 466.15384615384613, "y": 451.53846153846155, "w": 71.53846153846153, "h": 88.46153846153845, "from": "tr"}, {"id": "p3", "x": 383.8461538461538, "y": 453.8461538461538, "w": 72.3076923076923, "h": 89.23076923076923, "from": "tl"}, {"id": "p4", "x": 547.6923076923076, "y": 453.8461538461538, "w": 72.3076923076923, "h": 89.23076923076923, "from": "tr"}, {"id": "p5", "x": 313.8461538461538, "y": 462.30769230769226, "w": 73.84615384615384, "h": 90.0, "from": "tl"}, {"id": "p6", "x": 616.1538461538462, "y": 462.30769230769226, "w": 73.84615384615384, "h": 90.0, "from": "tr"}, {"id": "p7", "x": 662.3076923076923, "y": 473.07692307692304, "w": 75.38461538461539, "h": 93.07692307692308, "from": "tl"}, {"id": "p8", "x": 266.9230769230769, "y": 473.07692307692304, "w": 75.38461538461539, "h": 93.07692307692308, "from": "tr"}, {"id": "p9", "x": 677.6923076923076, "y": 486.9230769230769, "w": 76.92307692307692, "h": 95.38461538461539, "from": "tl"}, {"id": "p10", "x": 249.23076923076923, "y": 486.9230769230769, "w": 77.6923076923077, "h": 95.38461538461539, "from": "tr"}, {"id": "p11", "x": 660.0, "y": 500.7692307692308, "w": 80.0, "h": 97.6923076923077, "from": "tl"}, {"id": "p12", "x": 264.6153846153846, "y": 500.7692307692308, "w": 80.0, "h": 97.6923076923077, "from": "tr"}, {"id": "p13", "x": 612.3076923076923, "y": 511.53846153846155, "w": 82.3076923076923, "h": 100.76923076923076, "from": "tl"}, {"id": "p14", "x": 310.0, "y": 511.53846153846155, "w": 81.53846153846153, "h": 100.76923076923076, "from": "tr"}, {"id": "p15", "x": 542.3076923076923, "y": 519.2307692307692, "w": 83.07692307692308, "h": 102.3076923076923, "from": "tl"}, {"id": "p16", "x": 378.46153846153845, "y": 519.2307692307692, "w": 83.07692307692308, "h": 102.3076923076923, "from": "tr"}, {"id": "p17", "x": 460.7692307692308, "y": 521.5384615384615, "w": 83.07692307692308, "h": 103.07692307692308, "from": "tl"}, {"id": "p18", "x": 330.0, "y": 467.6923076923077, "w": 340.7692307692308, "h": 116.15384615384615, "from": "t"}, {"id": "p19", "x": 361.53846153846155, "y": 429.2307692307692, "w": 104.61538461538461, "h": 133.84615384615384, "from": "tr"}, {"id": "p20", "x": 483.07692307692304, "y": 416.9230769230769, "w": 82.3076923076923, "h": 91.53846153846153, "from": "tl"}, {"id": "p21", "x": 555.3846153846154, "y": 434.6153846153846, "w": 106.15384615384615, "h": 125.38461538461539, "from": "tr"}, {"id": "p22", "x": 314.6153846153846, "y": 510.7692307692308, "w": 59.230769230769226, "h": 59.230769230769226, "from": "tl"}, {"id": "p23", "x": 643.0769230769231, "y": 482.30769230769226, "w": 79.23076923076923, "h": 87.6923076923077, "from": "tr"}, {"id": "p24", "x": 433.07692307692304, "y": 465.38461538461536, "w": 97.6923076923077, "h": 121.53846153846153, "from": "tl"}, {"id": "p25", "x": 543.8461538461538, "y": 520.7692307692307, "w": 59.230769230769226, "h": 59.230769230769226, "from": "tr"}, {"id": "p26", "x": 353.07692307692304, "y": 519.2307692307692, "w": 73.84615384615384, "h": 82.3076923076923, "from": "tl"}, {"id": "p27", "x": 622.3076923076923, "y": 543.0769230769231, "w": 53.07692307692307, "h": 53.07692307692307, "from": "tr"}, {"id": "p28", "x": 523.0769230769231, "y": 403.07692307692304, "w": 70.76923076923077, "h": 78.46153846153845, "from": "tl"}, {"id": "p29", "x": 626.1538461538462, "y": 414.6153846153846, "w": 90.0, "h": 102.3076923076923, "from": "tr"}, {"id": "p30", "x": 423.07692307692304, "y": 543.8461538461538, "w": 50.76923076923077, "h": 50.76923076923077, "from": "tl"}, {"id": "p31", "x": 330.0, "y": 403.07692307692304, "w": 79.23076923076923, "h": 67.6923076923077, "from": "tl"}, {"id": "p32", "x": 616.9230769230769, "y": 396.15384615384613, "w": 70.0, "h": 56.92307692307692, "from": "tr"}, {"id": "p33", "x": 270.0, "y": 490.0, "w": 73.84615384615384, "h": 82.3076923076923, "from": "tl"}, {"id": "p34", "x": 670.7692307692307, "y": 459.2307692307692, "w": 99.23076923076923, "h": 112.3076923076923, "from": "tr"}, {"id": "p35", "x": 718.4615384615385, "y": 533.8461538461538, "w": 50.76923076923077, "h": 50.76923076923077, "from": "tl"}, {"id": "p36", "x": 488.46153846153845, "y": 464.6153846153846, "w": 53.07692307692307, "h": 53.07692307692307, "from": "tr"}, {"id": "p37", "x": 549.2307692307692, "y": 409.2307692307692, "w": 141.53846153846155, "h": 74.61538461538461, "from": "r"}, {"id": "p38", "x": 367.6923076923077, "y": 413.07692307692304, "w": 293.0769230769231, "h": 123.07692307692307, "from": "t"}];const LABELS=["Primero, la base dorada.", "Después, el disco de merengue.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Luego, la crema, pétalo por pétalo.", "Crema también en el centro.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Ahora, los frutos rojos.", "Un toque de romero.", "Y hoja de oro, para terminar."];const DIR='pastel/',W=1000,H=1000,PX=500,PY=560,SPAN=.8,DUR=.1,STEP=document.getElementById('step'),START='Baja y armamos un merengón-pavlova.',END='Listo. Así se ve terminado.';
+const FROM={l:[-1000,0,-18],r:[1000,0,18],t:[0,-900,0],tl:[-380,-880,-36],tr:[380,-880,36]};
 const ease=t=>1-Math.pow(1-t,3);
-const build=document.getElementById('build'),stage=document.getElementById('stage'),step=document.getElementById('step');
-let last='';
+const scene=document.getElementById('scene'),build=document.getElementById('build'),stage=document.getElementById('stage');
+const imgs=LAYERS.map(l=>{const im=new Image();im.src=DIR+l.id+'.webp';im.alt='';im.decoding='async';im.draggable=false;
+ Object.assign(im.style,{left:l.x/W*100+'%',top:l.y/H*100+'%',width:l.w/W*100+'%',transformOrigin:`${(PX-l.x)/l.w*100}% ${(PY-l.y)/l.h*100}%`});
+ if(l.from)im.style.opacity=0;scene.appendChild(im);return [im,l]});
+const pcs=imgs.filter(([im,l])=>l.from);
+let lastLabel='';
 function frame(){
  let P0=1;
  if(!reduce){const r=build.getBoundingClientRect();P0=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));}
- const n=pcs.length;let label=P0<.03?'Baja y armamos un merengón-pavlova.':'';
- pcs.forEach((g,i)=>{const st=.03+i*(.78/n),t=Math.min(1,Math.max(0,(P0-st)/.12)),e=ease(t),[dx,dy,da]=FROM[g.dataset.f];
-  const cx=300,cy=400;g.setAttribute('transform',`translate(${dx*(1-e)} ${dy*(1-e)}) rotate(${da*(1-e)} ${cx} ${cy})`);g.style.opacity=t>0?1:0;if(t>0)label=P[i][2];});
- if(P0>.9)label='Listo. Así se ve terminado.';
- if(label!==last){step.textContent=label;last=label}
+ const k=scene.clientWidth/W,n=pcs.length;let label=START;
+ pcs.forEach(([im,l],i)=>{const st=.03+i*(SPAN/n),t=Math.min(1,Math.max(0,(P0-st)/DUR)),e=ease(t),[dx,dy,da]=FROM[l.from];
+  im.style.transform=t>=1?'none':`translate(${(dx*k*(1-e)).toFixed(1)}px,${(dy*k*(1-e)).toFixed(1)}px) rotate(${(da*(1-e)).toFixed(2)}deg)`;im.style.opacity=t>0?1:0;if(t>0&&LABELS)label=LABELS[i];});
+ if(P0>.9)label=END;
+ if(STEP&&label!==lastLabel){STEP.textContent=label;lastLabel=label}
  stage.classList.toggle('done',P0>.9);
 }
 addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});addEventListener('resize',frame);frame();

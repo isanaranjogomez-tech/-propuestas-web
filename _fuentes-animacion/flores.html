@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head>
+<body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1000" height="1300" viewBox="0 0 1000 1300"></svg>
+<script>
+// deterministic random
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const R=(a,b)=>a+(b-a)*rnd();
+let uid=0;const id=p=>p+(uid++);
+let defs='';
+const grad=(stops,x1=0,y1=1,x2=0,y2=0)=>{const g=id('g');defs+=`<linearGradient id="${g}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;return `url(#${g})`};
+const rgrad=(stops,cx=.5,cy=.5,r=.5,fx,fy)=>{const g=id('r');defs+=`<radialGradient id="${g}" cx="${cx}" cy="${cy}" r="${r}" ${fx!=null?`fx="${fx}" fy="${fy}"`:''}>${stops.map(([o,c,a=1])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;return `url(#${g})`};
+defs+=`
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#3a1020" flood-opacity=".28"/></filter>
+<filter id="sh2" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="4" stdDeviation="5" flood-color="#2a1018" flood-opacity=".25"/></filter>
+<filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+<filter id="ruf" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="soft4"><feGaussianBlur stdDeviation="4"/></filter>`;
+
+const MX=500,MY=742; // vase mouth center
+// ---------- stems ----------
+function stem(x,y,{w=6,bend=0,col='#5E7D45',hi='#93AE6E'}={}){
+ const ex=MX+(x-MX)*-.35+R(-14,14), ey=1150+R(-20,10); // crosses inside the vase
+ const c1x=(x+MX)/2+bend, c1y=(y+MY)/2+30;
+ const d=`M${x} ${y} Q ${c1x} ${c1y} ${MX+(x-MX)*.08} ${MY} L ${ex} ${ey}`;
+ return `<path d="${d}" fill="none" stroke="#3F5A2E" stroke-width="${w+1.5}" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="${hi}" stroke-width="${w*.3}" stroke-linecap="round" transform="translate(-${w*.22} 0)" opacity=".8"/>`;
+}
+// ---------- leaf ----------
+function leaf(x,y,ang,len=90,wid=34,c1='#4E7A3E',c2='#8DB26A'){
+ const g=grad([[0,c1],[.6,c2],[1,'#B7CF8E']],0,.5,1,.5);
+ return `<g transform="translate(${x} ${y}) rotate(${ang})" filter="url(#sh)"><path d="M0 0 C ${len*.25} ${-wid*.75} ${len*.75} ${-wid*.6} ${len} 0 C ${len*.75} ${wid*.6} ${len*.25} ${wid*.75} 0 0Z" fill="${g}"/>
+ <path d="M2 0 Q ${len*.5} ${-3} ${len-4} 0" fill="none" stroke="#DDEBC0" stroke-width="1.6" opacity=".8"/>
+ ${[.25,.45,.65].map(t=>`<path d="M${len*t} ${-1} q ${len*.12} ${-wid*.2} ${len*.2} ${-wid*.3} M${len*t} 1 q ${len*.12} ${wid*.2} ${len*.2} ${wid*.3}" fill="none" stroke="#2F5226" stroke-width=".9" opacity=".45"/>`).join('')}</g>`;
+}
+// ---------- garden rose ----------
+function rose(x,y,r,pal,tilt=0){
+ const [base,mid,edge]=pal;let s=`<g transform="translate(${x} ${y}) rotate(${tilt}) scale(1 .86)" filter="url(#wob)">`;
+ const rings=[[9,1,1.0],[8,.86,.82],[7,.7,.66],[6,.55,.5],[5,.4,.36],[4,.27,.25]];
+ rings.forEach(([n,rr,ps],ri)=>{
+  const off=R(0,6.28);
+  for(let i=0;i<n;i++){const a=off+i/n*6.283+R(-.15,.15);const L=r*ps*R(.9,1.08),W=L*R(.95,1.15);
+   const g=rgrad([[0,base],[.55,mid],[1,edge]],.5,1,1.05);
+   s+=`<g transform="rotate(${a*57.3}) translate(0 ${-r*rr*.18})" filter="url(#sh)"><path d="M0 ${L*.1} C ${-W*.7} ${-L*.05} ${-W*.62} ${-L*.92} 0 ${-L} C ${W*.62} ${-L*.92} ${W*.7} ${-L*.05} 0 ${L*.1}Z" fill="${g}"/>
+   <path d="M${-W*.5} ${-L*.82} Q 0 ${-L*1.06} ${W*.5} ${-L*.82}" fill="none" stroke="${edge}" stroke-width="${2+ri*.2}" stroke-linecap="round" opacity=".9"/></g>`}
+ });
+ // tight center
+ for(let k=0;k<5;k++){const rr=r*(.2-k*.035);s+=`<path d="M${-rr} ${rr*.3} A ${rr} ${rr*.9} 0 1 1 ${rr*.8} ${-rr*.4}" fill="none" stroke="${base}" stroke-width="${2.6-k*.3}" transform="rotate(${k*70})" opacity=".85"/>`}
+ s+=`<circle r="${r*.06}" fill="${base}"/></g><g transform="translate(${x} ${y}) scale(1 .86)"><circle r="${r*1.02}" fill="${rgrad([[0,'#FFFFFF',.22],[.5,'#FFFFFF',0],[1,'#3A0A10',.32]],.36,.3,.75)}"/></g>`;return s;
+}
+// ---------- chrysanthemum pompom ----------
+function pom(x,y,r,pal){
+ const [deep,mid,tip]=pal;let s=`<g transform="translate(${x} ${y}) scale(1 .92)">`;
+ const g=rgrad([[0,deep],[.7,mid],[1,tip]],.5,.5,.5);
+ s+=`<circle r="${r*.98}" fill="${mid}" filter="url(#sh2)"/>`;
+ for(let ring=0;ring<11;ring++){const rr=r*(1-ring*.088),n=Math.round(8+rr*1.1);const off=R(0,6.28);
+  for(let i=0;i<n;i++){const a=off+i/n*6.283+R(-.08,.08);const L=r*(.34-ring*.02)*R(.85,1.15),W=L*.42;
+   const pg=grad([[0,deep],[.5,mid],[1,tip]],.5,1,.5,0);
+   s+=`<g transform="rotate(${a*57.3}) translate(0 ${-(rr-L)*.98})"><path d="M0 ${L*.15} C ${-W} ${-L*.2} ${-W*.8} ${-L*.9} 0 ${-L} C ${W*.8} ${-L*.9} ${W} ${-L*.2} 0 ${L*.15}Z" fill="${pg}" stroke="${deep}" stroke-opacity=".25" stroke-width=".8" filter="url(#sh)"/></g>`}}
+ s+=`<circle r="${r*.12}" fill="${deep}" opacity=".7"/><circle r="${r*1.02}" fill="${rgrad([[0,'#FFFFFF',.35],[.45,'#FFFFFF',0],[1,'#3A0A20',.42]],.36,.3,.75)}"/></g>`;return s;
+}
+// ---------- delphinium / stock spike ----------
+function floret(x,y,r,pal,rot){const [d,m,l]=pal;let s=`<g transform="translate(${x} ${y}) rotate(${rot})" filter="url(#sh)">`;
+ for(let i=0;i<5;i++){const a=i/5*360+R(-8,8);const pg=rgrad([[0,d],[.6,m],[1,l]],.5,.9,.9);s+=`<ellipse cx="0" cy="${-r*.52}" rx="${r*.42}" ry="${r*.56}" fill="${pg}" transform="rotate(${a})"/>`}
+ return s+`<circle r="${r*.22}" fill="#F7F2FF"/><circle r="${r*.1}" fill="#3B2A5C"/></g>`}
+function spike(x,y,len,pal,n=16){let s='';for(let i=0;i<n;i++){const t=i/n;const px=x+Math.sin(t*3)*6,py=y+len*(1-t);const r=30*(1-t*.6);
+  if(t>.8){s+=`<ellipse cx="${px+(i%2?8:-8)}" cy="${py}" rx="${r*.35}" ry="${r*.55}" fill="${grad([[0,'#7FA060'],[1,pal[1]]])}" filter="url(#sh)"/>`}
+  else s+=floret(px+(i%2?r*.7:-r*.7),py,r,pal,R(0,360))}
+ return s}
+// ---------- craspedia ----------
+function ball(x,y,r){let s=`<g transform="translate(${x} ${y})" filter="url(#sh2)"><circle r="${r}" fill="${rgrad([[0,'#FFE27A'],[.6,'#EDB422'],[1,'#B9800C']],.4,.35,.7)}"/>`;
+ const N=Math.round(r*r*.5);for(let i=0;i<N;i++){const k=i+.5,phi=Math.acos(1-2*k/N),th=Math.PI*(1+Math.sqrt(5))*k;const X=Math.cos(th)*Math.sin(phi),Y=Math.sin(th)*Math.sin(phi),Z=Math.cos(phi);if(Z<0)continue;
+  const lit=Math.max(.25,(-X*.5-Y*.6+Z*.6));s+=`<circle cx="${X*r*.95}" cy="${Y*r*.95}" r="${1.9*(.6+Z*.5)}" fill="rgb(${200+55*lit|0},${140+90*lit|0},${20+60*lit|0})"/>`}
+ return s+`</g>`}
+// ---------- eucalyptus ----------
+function euc(x,y,dir){let s=stem(x,y,{w:4,bend:dir*-60,col:'#6E6B4A',hi:'#A39C78'});
+ for(let i=1;i<10;i++){const t=i/10;const px=x+(MX-x)*(1-t)*.0+(x-MX)*0+ (MX+(x-MX)*.08 - x)*(1-t)*0;const qx=x+( (MX+(x-MX)*.08) - x)*(t*.85),qy=y+(MY-y)*(t*.85);
+  const lr=R(17,24)*(1-t*.25);const g=rgrad([[0,'#C7D6CC'],[.6,'#8FA89A'],[1,'#5E7C6E']],.35,.35,.75);
+  s+=`<g transform="translate(${qx+(i%2?lr*1.1:-lr*1.1)} ${qy}) rotate(${R(-30,30)}) scale(1 ${R(.75,1)})" filter="url(#sh)"><circle r="${lr}" fill="${g}"/><path d="M0 ${lr} L0 ${-lr*.6}" stroke="#7C8F7E" stroke-width="1" opacity=".6"/><circle r="${lr}" fill="#fff" opacity=".08"/></g>`}
+ return s}
+// ---------- lisianthus ----------
+function lis(x,y,r,pal,rot=0){const [d,m,l]=pal;let s=`<g transform="translate(${x} ${y}) rotate(${rot}) scale(1 .9)" filter="url(#ruf)">`;
+ for(let i=0;i<6;i++){const a=i/6*360+R(-10,10);const pg=rgrad([[0,d],[.45,m],[1,l]],.5,1,1.05);s+=`<path d="M0 0 C ${-r*.75} ${-r*.2} ${-r*.7} ${-r*1.05} 0 ${-r*1.02} C ${r*.7} ${-r*1.05} ${r*.75} ${-r*.2} 0 0Z" fill="${pg}" transform="rotate(${a})" filter="url(#sh)"/>`}
+ return s+`<circle r="${r*.25}" fill="${d}"/><circle r="${r*.12}" fill="#F3E9A6"/></g>`}
+// ---------- scabiosa ----------
+function scab(x,y,r){let s=`<g transform="translate(${x} ${y}) scale(1 .9)">`;
+ for(let i=0;i<14;i++){const a=i/14*360;s+=`<ellipse cx="0" cy="${-r*.78}" rx="${r*.32}" ry="${r*.34}" fill="${rgrad([[0,'#5A0F2C'],[1,'#8E2450']])}" transform="rotate(${a})" filter="url(#ruf)"/>`}
+ s+=`<circle r="${r*.62}" fill="#3E0A20"/>`;for(let i=0;i<60;i++){const a=R(0,6.28),d=Math.sqrt(rnd())*r*.58;s+=`<circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" r="2.2" fill="#B0406E"/><circle cx="${Math.cos(a)*d-.6}" cy="${Math.sin(a)*d-.6}" r=".9" fill="#F2C6D8"/>`}
+ return s+`</g>`}
+// ---------- white filler (wax flower / queen anne) ----------
+function filler(x,y,r){let s=`<g transform="translate(${x} ${y})">`;for(let i=0;i<9;i++){const a=R(0,6.28),d=R(0,r);const cx=Math.cos(a)*d,cy=Math.sin(a)*d*.8;
+  s+=`<path d="M0 0 L${cx} ${cy}" stroke="#7D9A5E" stroke-width="1.6"/>`;
+  for(let j=0;j<5;j++){const b=j/5*360;s+=`<ellipse cx="${cx}" cy="${cy-4.5}" rx="3.2" ry="4.8" fill="#FFFDF8" stroke="#E3D8CC" stroke-width=".6" transform="rotate(${b} ${cx} ${cy})" filter="url(#sh)"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="2" fill="#E9B36A"/>`}return s+`</g>`}
+
+// ---------- composition ----------
+const pieces=[];const P=(from,svg)=>pieces.push([from,svg]);
+P('l', euc(225,600,-1));
+P('r', euc(790,560,1));
+P('t', stem(500,190,{w:6})+spike(500,190,470,['#3F4FA8','#6E7FD6','#C9D0FF'],20));
+P('r', stem(718,420,{w:5,bend:20})+spike(718,420,320,['#C77A68','#F4B3A2','#FFE2D8'],13));
+P('tr', stem(700,420,{w:3.5,bend:30})+ball(700,420,26)+stem(640,350,{w:3.5,bend:12})+ball(640,350,21));
+P('l', stem(262,690,{w:4,bend:-30})+filler(262,690,50));
+P('l', leaf(470,730,-165,140,44)+leaf(450,712,-200,120,40));
+P('r', leaf(540,728,-15,140,44)+leaf(560,706,25,120,38));
+P('t', stem(468,470,{w:5})+lis(468,470,66,['#B07FC4','#D9C1EC','#F7EFFC'],-10));
+P('tl',stem(320,560,{w:6,bend:-30})+pom(320,560,78,['#C2557A','#F1A7BE','#FFE4EC']));
+P('r', stem(676,652,{w:5,bend:20})+lis(676,652,68,['#7E5AA8','#B7A0DA','#ECE3F8'],15));
+P('r', stem(608,560,{w:6,bend:15})+rose(608,560,96,['#C65F78','#F0A9B8','#FFE7EC'],12));
+P('tl',stem(552,420,{w:5})+scab(552,420,42));
+P('l', stem(404,628,{w:7,bend:-12})+rose(404,628,108,['#C9452E','#F2876A','#FFD6C4'],-8));
+P('t', stem(530,716,{w:6})+pom(530,716,64,['#D37B96','#F8C9D6','#FFF2F5']));
+const bg=`
+ <ellipse cx="520" cy="1196" rx="230" ry="26" fill="#6B4E3A" opacity=".28" filter="url(#soft)"/>
+ <ellipse cx="500" cy="1192" rx="160" ry="14" fill="#5A3F2E" opacity=".35" filter="url(#soft4)"/>
+ <!-- far wall of glass -->
+ <path d="M372 760 L 372 1150 Q 500 1176 628 1150 L 628 760Z" fill="#DCE6E2" opacity=".35"/>
+ <ellipse cx="500" cy="752" rx="132" ry="20" fill="none" stroke="#C8D3CF" stroke-width="3" opacity=".7"/>`;
+const fg=`
+ <!-- water -->
+ <path d="M366 880 L 366 1150 Q 500 1178 634 1150 L 634 880 Q 500 900 366 880Z" fill="${grad([[0,'#CFE0DA',.42],[1,'#9FB9B0',.5]],0,0,0,1)}"/>
+ <path d="M366 880 Q 500 900 634 880" fill="none" stroke="#FFFFFF" stroke-width="3" opacity=".85"/>
+ <path d="M366 880 Q 500 864 634 880" fill="none" stroke="#B6CBC4" stroke-width="2" opacity=".6"/>
+ <!-- glass body -->
+ <path d="M360 752 L 360 1152 Q 500 1184 640 1152 L 640 752" fill="none" stroke="${grad([[0,'#9FB1AB'],[.5,'#E9F0EE'],[1,'#8CA09A']],0,.5,1,.5)}" stroke-width="7"/>
+ <path d="M366 756 L 366 1140" stroke="#FFFFFF" stroke-width="5" opacity=".55"/>
+ <path d="M388 770 L 388 1130" stroke="#FFFFFF" stroke-width="14" opacity=".22"/>
+ <path d="M604 790 L 604 1110" stroke="#FFFFFF" stroke-width="6" opacity=".35"/>
+ <!-- heavy base -->
+ <path d="M362 1112 Q 500 1140 638 1112 L 638 1152 Q 500 1184 362 1152Z" fill="${grad([[0,'#B9CAC4',.75],[.5,'#EEF4F2',.75],[1,'#A5B8B2',.75]],0,.5,1,.5)}"/>
+ <path d="M380 1150 Q 500 1172 620 1150" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity=".9"/>
+ <!-- rim -->
+ <ellipse cx="500" cy="752" rx="140" ry="22" fill="none" stroke="${grad([[0,'#AFC1BB'],[.5,'#FFFFFF'],[1,'#9DB0AA']],0,.5,1,.5)}" stroke-width="6"/>
+ <path d="M372 760 Q 500 784 628 760" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity=".9"/>`;
+document.getElementById('s').innerHTML=`<defs>${defs}</defs><g id="bg">${bg}</g>`+pieces.map((p,i)=>`<g id="p${i}" data-f="${p[0]}">${p[1]}</g>`).join('')+`<g id="fg">${fg}</g>`;
+window.FROMS=pieces.map(p=>p[0]);
+</script></body></html>
