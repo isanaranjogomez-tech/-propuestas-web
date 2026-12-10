@@ -7,3 +7,4 @@ Conceptos de rediseño web por Isabella Naranjo.
 - `laperitivo/` — L'Aperitivo Milano Speakeasy
 - `nueve/` — Nueve restaurante
 - `siga/` — siga restaurante · bar
+- `sauvage/` — Sauvage Restaurante & Cocktail Bar
