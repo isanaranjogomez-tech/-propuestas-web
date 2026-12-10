@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'Aperitivo Milano Speakeasy · Concepto de rediseño</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concepto de rediseño web para L'Aperitivo Milano Speakeasy, Quinta Camacho, Bogotá.">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:400;font-style:normal;src:url(fonts/lora-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:500;font-style:normal;src:url(fonts/lora-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Lora";font-weight:400;font-style:italic;src:url(fonts/lora-latin-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Great Vibes";font-weight:400;font-style:normal;src:url(fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat";font-weight:500;font-style:normal;src:url(fonts/caveat-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caveat";font-weight:700;font-style:normal;src:url(fonts/caveat-latin-700-normal.woff2) format("woff2");font-display:swap}
+
+body{margin:0;background:#1C130F}
+a{color:#E3B26B}a:hover{color:#F3CF92}
+.col{max-width:1120px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(14,52px)}
+.btn{display:inline-block;transition:transform 160ms cubic-bezier(.23,1,.32,1),filter 160ms ease}.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.rise>*{animation:rise 700ms cubic-bezier(.23,1,.32,1) both}.rise>*:nth-child(2){animation-delay:90ms}.rise>*:nth-child(3){animation-delay:180ms}.rise>*:nth-child(4){animation-delay:270ms}
+.arch img{animation:breathe 1.8s cubic-bezier(.23,1,.32,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes breathe{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media (hover:hover){.pol{transition:transform 220ms ease-out}.pol:hover{transform:translateY(-4px) rotate(0deg) !important}}
+@media (prefers-reduced-motion:reduce){.rise>*,.arch img{animation:none}.btn,.pol{transition:none}}
+.carta{columns:2;column-gap:72px}
+.carta>div{break-inside:avoid}
+@media (max-width:760px){.col{padding:0 22px}.hide-sm{display:none !important}.collage{display:flex;flex-direction:column;gap:28px}.collage figure{height:300px !important}.arch{flex-basis:100% !important}.carta{columns:1}}
+
+[data-if][hidden]{display:none}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: Lora, Georgia, serif; color: #F1E6D3; background: #1C130F; min-height: 100%">
+
+<div style="background: #E3B26B; color: #2A1A10; font-family: Arial, sans-serif; font-size: 13px; text-align: center; padding: 8px 16px">Concepto de rediseño por Isabella Naranjo · propuesta para L'Aperitivo Milano · no es el sitio oficial</div>
+
+<header class="col" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 22px; padding-bottom: 22px; font-size: 16px">
+<nav aria-label="Secciones" class="hide-sm" style="display: flex; gap: 28px; flex: 1 1 0">
+<a href="#carta" style="color: #F1E6D3; text-decoration: none">La carta</a>
+<a href="#encontrarnos" style="color: #F1E6D3; text-decoration: none">Cómo llegar</a>
+</nav>
+<a href="#inicio" style="text-decoration: none; display: flex; flex-direction: column; align-items: center; line-height: 1">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 27px; letter-spacing: 0.14em; color: #F1E6D3">L'APERITIVO</span>
+<span style="font-family: 'Great Vibes', cursive; font-size: 22px; color: #E3B26B; margin-top: 2px">speakeasy</span>
+</a>
+<div style="flex: 1 1 0; display: flex; justify-content: flex-end">
+<a href="#reservar" style="color: #F1E6D3; text-decoration: none; border-bottom: 1px solid #E3B26B; padding-bottom: 3px">Reservar mesa</a>
+</div>
+</header>
+
+<section id="inicio" class="col" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(36px, 6vw, 80px); padding-top: clamp(24px, 4vw, 48px)">
+<div class="rise" style="flex: 1 1 400px; min-width: 0; padding-bottom: clamp(24px, 6vw, 88px)">
+<p style="margin: 0 0 14px; font-family: Caveat, cursive; font-size: 30px; color: #E3B26B">Calle 70A #10-46 · Quinta Camacho</p>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(56px, 8.4vw, 112px); line-height: 0.94; color: #FBF3E4">Detrás de una puerta verde.</h1>
+<p style="margin: 28px 0 0; max-width: 440px; font-size: 18px; line-height: 1.7; color: #DCCFBA">Una casa en Quinta Camacho con cocina italiana del chef Gianluca, más de cien referencias de vino y música en vivo de jueves a sábado.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 34px">
+<a class="btn" href="https://www.apparta.co/laperitivo-milano/reservas" style="display: inline-block; background: #E3B26B; color: #2A1A10; text-decoration: none; font-size: 17px; padding: 16px 34px; border-radius: 999px">Reservar mesa</a>
+<span style="font-family: 'Great Vibes', cursive; font-size: 34px; color: #E3B26B">Benvenuti</span>
+</div>
+</div>
+<div class="arch" style="flex: 0 1 460px; min-width: 0; position: relative">
+<div style="aspect-ratio: 4 / 5.4; border-radius: 999px 999px 0 0; overflow: hidden; border: 1px solid rgba(227,178,107,0.5); border-bottom: 0">
+<img src="img/door.jpg" alt="La puerta verde de L'Aperitivo con su aldaba de león" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%">
+</div>
+</div>
+</section>
+
+<section style="background: #160F0C; border-top: 1px solid rgba(227,178,107,0.25); padding: clamp(72px, 9vw, 112px) 0">
+<div class="col collage">
+<figure class="pol" style="grid-column: 1 / 7; grid-row: 2 / 12; margin: 0; position: relative; z-index: 1; transform: rotate(-2deg); background: #F1E6D3; padding: 10px 10px 40px; box-shadow: 0 22px 50px rgba(0,0,0,0.55)">
+<img src="img/pasta.jpg" alt="Paccheri con salsa de tomate y burrata" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: Caveat, cursive; font-size: 24px; color: #3A2A20">sábado de pasta y vino</figcaption>
+</figure>
+<div style="grid-column: 8 / 13; grid-row: 1 / 5; align-self: start">
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 36px); line-height: 1.2; color: #FBF3E4">Lo que llega a la mesa.</p>
+<p style="margin: 14px 0 0; font-family: Caveat, cursive; font-size: 26px; color: #E3B26B">desde la cocina del chef Gianluca</p>
+</div>
+<figure class="pol" style="grid-column: 9 / 13; grid-row: 5 / 11; margin: 0; position: relative; z-index: 2; transform: rotate(3deg); background: #F1E6D3; padding: 10px 10px 40px; box-shadow: 0 22px 50px rgba(0,0,0,0.55)">
+<img src="img/brindis.jpg" alt="Dos personas brindando con un spritz y una cerveza" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: Caveat, cursive; font-size: 24px; color: #3A2A20">aquí puede ser tu primera cita</figcaption>
+</figure>
+<figure class="pol" style="grid-column: 5 / 9; grid-row: 9 / 15; margin: 0; position: relative; z-index: 3; transform: rotate(-4deg); background: #F1E6D3; padding: 10px 10px 40px; box-shadow: 0 22px 50px rgba(0,0,0,0.55)">
+<img src="img/pulpo.jpg" alt="Pulpo con tomate asado y teja crocante" style="display: block; width: 100%; height: 100%; object-fit: cover">
+<figcaption style="position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font-family: Caveat, cursive; font-size: 24px; color: #3A2A20">el pulpo de L'Aperitivo</figcaption>
+</figure>
+</div>
+</section>
+
+<section id="carta" style="background: #F1E6D3; color: #2A1A10; padding: clamp(72px, 10vw, 120px) 0">
+<div class="col" style="display: flex; flex-wrap: wrap; gap: clamp(40px, 6vw, 72px); align-items: stretch">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: center">
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 28px; color: #8E3B2A">come se non ci fosse un domani</p>
+<h2 style="margin: 6px 0 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(52px, 6.5vw, 80px); line-height: 0.95; color: #2A1A10">La carta</h2>
+<p style="margin: 20px 0 0; max-width: 440px; font-size: 18px; line-height: 1.7; color: #4A3A2E">Antipasti, pastas, secondi y pizzas, con más de cien referencias de vino para acompañar.</p>
+<div style="margin-top: 30px">
+<button class="btn" type="button" style="min-height: 52px; padding: 0 36px; border-radius: 999px; border: 1px solid #8E3B2A; background: #8E3B2A; color: #FBF3E4; font-family: Lora, Georgia, serif; font-size: 17px; cursor: pointer">Ver la carta</button>
+</div>
+</div>
+<div id="cocteles" style="flex: 1 1 440px; min-width: 0; background: #1C130F; color: #F1E6D3; padding: clamp(32px, 4.5vw, 52px); box-shadow: 0 24px 60px rgba(42,26,16,0.3); transform: rotate(1deg)">
+<p style="margin: 0; font-family: Caveat, cursive; font-size: 24px; color: #E3B26B">+100 anni di storia</p>
+<h2 style="margin: 0 0 14px; font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(60px, 7vw, 84px); line-height: 1; color: #E3B26B">Negroni</h2>
+<p style="margin: 0 0 18px; font-size: 15px; line-height: 1.7; color: #DCCFBA">Fue concebido en Florencia entre 1919 y 1920, cuando el conde Camillo Negroni pidió añadir ginebra a su habitual Americano en lugar de agua mineral. El nuevo cóctel terminó llevando su nombre.</p>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.15; color: #FBF3E4">Negroni</span><em style="font-size: 13px; color: #B5A68E">Campari, Martini Rosso, gin</em></span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted rgba(227,178,107,0.45)"></span><span style="white-space: nowrap; color: #E3B26B">$49.000</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.15; color: #FBF3E4">Negroni Sbagliato</span><em style="font-size: 13px; color: #B5A68E">Campari, Martini Rosso, prosecco</em></span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted rgba(227,178,107,0.45)"></span><span style="white-space: nowrap; color: #E3B26B">$65.000</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.15; color: #FBF3E4">White Negroni</span><em style="font-size: 13px; color: #B5A68E">Luxardo Bianco, Martini Dry, gin</em></span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted rgba(227,178,107,0.45)"></span><span style="white-space: nowrap; color: #E3B26B">$65.000</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.15; color: #FBF3E4">Negroni Off</span><em style="font-size: 13px; color: #B5A68E">Campari, Martini, vodka</em></span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted rgba(227,178,107,0.45)"></span><span style="white-space: nowrap; color: #E3B26B">$49.000</span>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0">
+<span style="display: flex; flex-direction: column"><span style="font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.15; color: #FBF3E4">Boulevardier</span><em style="font-size: 13px; color: #B5A68E">Campari, Martini Rosso, whisky</em></span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted rgba(227,178,107,0.45)"></span><span style="white-space: nowrap; color: #E3B26B">$65.000</span>
+</div>
+
+</div>
+</div>
+<div data-if="open">
+<div class="col" style="max-width: 980px">
+<div class="carta" style="margin-top: 72px; padding-top: 56px; border-top: 1px solid rgba(42,26,16,0.2)">
+
+<div style="margin-bottom: 48px">
+<h3 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 32px; color: #8E3B2A">Antipasti</h3>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Burrata di bufala con prosciutto crudo di Parma</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$65.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Stracciatella con bresaola</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$65.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Tabla mixta de jamones</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$85.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Tabla de quesos con miel y nueces</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$95.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Carpaccio de salmón noruego ahumado</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$59.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Caprese</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$35.000</span>
+</div>
+
+</div>
+
+<div style="margin-bottom: 48px">
+<h3 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 32px; color: #8E3B2A">Primi piatti</h3>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Melanzana alla parmigiana</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$59.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Lasagna</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$49.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Spaghetto al pesto di pistacchio, stracciatella e culatello</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$65.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Pappardelle arrabbiata con pecorino sardo</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$59.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Ravioli de cangrejo</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$65.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Agnolotti al tartufo</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$80.000</span>
+</div>
+
+</div>
+
+<div style="margin-bottom: 48px">
+<h3 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 32px; color: #8E3B2A">Secondi piatti</h3>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Tagliata rucola, grana e pomodorini</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$75.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Lomo al tartufo</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$95.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Ossobuco de ternera</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$75.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Saltimbocca alla romana</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$80.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Salmón al cartoccio</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$80.000</span>
+</div>
+
+</div>
+
+<div style="margin-bottom: 48px">
+<h3 style="margin: 0 0 16px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; font-size: 32px; color: #8E3B2A">Pizze</h3>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Margherita</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$40.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Vegetariana</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$49.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Diavola</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$49.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Capricciosa</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$55.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>Burrata da bufala</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$75.000</span>
+</div>
+
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 7px 0; font-size: 17px; line-height: 1.4">
+<span>L'Aperitivo especial</span><span aria-hidden="true" style="flex: 1 1 auto; min-width: 20px; border-bottom: 1px dotted #A08868; transform: translateY(-4px)"></span><span style="white-space: nowrap">$80.000</span>
+</div>
+
+</div>
+
+</div>
+<p style="margin: 8px 0 0; font-size: 16px; color: #4A3A2E">Precios en pesos colombianos.</p>
+</div>
+</div>
+</section>
+
+<section id="encontrarnos" style="background: #1F3A2C; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 420px; min-height: 460px; position: relative">
+<img src="img/lion.jpg" alt="Aldaba de bronce con cara de león en la puerta verde" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</div>
+<div style="flex: 1 1 460px; min-width: 0; padding: clamp(56px, 7vw, 96px) clamp(24px, 6vw, 88px); box-sizing: border-box">
+<h2 style="margin: 0 0 24px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(40px, 5vw, 56px); line-height: 1.02; color: #FBF3E4">Cómo encontrarnos</h2>
+<p style="margin: 0 0 18px; font-size: 18px; line-height: 1.75; color: #E2D8C4">Llega a la Calle 70A #10-46, en Quinta Camacho. Busca la puerta verde con la aldaba de león y toca el timbre.</p>
+<p style="margin: 0 0 30px; font-size: 16px"><a href="https://www.google.com/maps/search/?api=1&amp;query=L%27Aperitivo+Milano+Speakeasy+Bogota">Abrir en Google Maps</a><span style="color: #8FA596"> · </span><a href="https://www.waze.com/en/live-map/directions/co/cundinamarca/bogota/laperitivo-milano-speakeasy?place=ChIJWRjFynWbP44RBTVpjTPTFa0">Ir con Waze</a></p>
+<p style="margin: 0 0 10px; font-family: Caveat, cursive; font-size: 28px; color: #E3B26B">cuándo abrimos</p>
+
+<p style="margin: 0 0 6px; font-size: 17px; line-height: 1.6; color: #E2D8C4"><span style="color: #FBF3E4">Lunes</span>, de 12 m a 5 p.m.</p>
+
+<p style="margin: 0 0 6px; font-size: 17px; line-height: 1.6; color: #E2D8C4"><span style="color: #FBF3E4">Martes a jueves</span>, de 12 m a 9 p.m.</p>
+
+<p style="margin: 0 0 6px; font-size: 17px; line-height: 1.6; color: #E2D8C4"><span style="color: #FBF3E4">Viernes y sábado</span>, de 12 m a 10 p.m.</p>
+
+<p style="margin: 0 0 6px; font-size: 17px; line-height: 1.6; color: #E2D8C4"><span style="color: #FBF3E4">Domingos y festivos</span>, de 12 m a 5 p.m.</p>
+
+<p style="margin: 14px 0 0; font-size: 17px; color: #E2D8C4">Música en vivo de jueves a sábado.</p>
+</div>
+</section>
+
+<section class="col" style="display: flex; flex-wrap: wrap; gap: 32px clamp(40px, 6vw, 96px); padding-top: clamp(80px, 10vw, 128px); padding-bottom: clamp(64px, 8vw, 96px)">
+<h2 style="flex: 0 1 300px; margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: clamp(40px, 5vw, 60px); line-height: 1; color: #FBF3E4">Antes de venir</h2>
+<div style="flex: 1 1 520px; min-width: 0">
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid rgba(227,178,107,0.25)">
+<h3 style="flex: 0 1 220px; margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: #E3B26B">¿Cómo reservo?</h3>
+<p style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.7; color: #DCCFBA">En línea, desde el botón de reservar, o por WhatsApp al +57 315 229 8449.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid rgba(227,178,107,0.25)">
+<h3 style="flex: 0 1 220px; margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: #E3B26B">¿Cómo sé que llegué?</h3>
+<p style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.7; color: #DCCFBA">Busca la puerta verde con la aldaba de león en la Calle 70A #10-46 y toca el timbre.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid rgba(227,178,107,0.25)">
+<h3 style="flex: 0 1 220px; margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: #E3B26B">¿Qué días hay música en vivo?</h3>
+<p style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.7; color: #DCCFBA">De jueves a sábado. También hay DJ y saxofón.</p>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 6px 32px; padding: 22px 0; border-top: 1px solid rgba(227,178,107,0.25)">
+<h3 style="flex: 0 1 220px; margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: #E3B26B">¿Cuánto cuesta?</h3>
+<p style="flex: 1 1 260px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.7; color: #DCCFBA">Los antipasti van de $35.000 a $95.000, las pastas de $49.000 a $80.000 y las pizzas de $40.000 a $80.000.</p>
+</div>
+
+</div>
+</section>
+
+<section id="reservar" style="background: #6E2E21; padding: clamp(72px, 9vw, 112px) 0">
+<div class="col" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px clamp(40px, 7vw, 104px)">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0; color: #F3CF92; font-size: 18px; letter-spacing: 6px" aria-label="5 estrellas">★★★★★</p>
+<blockquote style="margin: 16px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.28; color: #FBF3E4">“Me encantó este lugar, en verdad todo estuvo delicioso y el servicio excepcional. Volvería una y mil veces.”</blockquote>
+<p style="margin: 14px 0 0; font-size: 15px; color: #E9C9B6">Reseña de un cliente</p>
+</div>
+<div style="flex: 0 1 380px; min-width: 0; padding-left: clamp(0px, 3vw, 48px); border-left: 1px solid rgba(243,207,146,0.35)">
+<h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(44px, 5vw, 60px); line-height: 1; color: #FBF3E4">Te guardamos la mesa</h2>
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 28px">
+<a class="btn" href="https://www.apparta.co/laperitivo-milano/reservas" style="background: #E3B26B; color: #2A1A10; text-decoration: none; font-size: 17px; padding: 16px 34px; border-radius: 999px">Reservar en línea</a>
+<a class="btn" href="https://wa.me/573152298449" style="color: #FBF3E4; text-decoration: none; font-size: 17px; padding: 16px 30px; border-radius: 999px; border: 1px solid rgba(251,243,228,0.55)">Escribir por WhatsApp</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="col" style="padding-top: 56px; padding-bottom: 52px; text-align: center; font-size: 15px; line-height: 1.9; color: #B5A68E">
+<div style="display: flex; flex-direction: column; align-items: center; line-height: 1; margin-bottom: 20px">
+<span style="font-family: 'Cormorant Garamond', serif; font-size: 25px; letter-spacing: 0.14em; color: #F1E6D3">L'APERITIVO</span>
+<span style="font-family: 'Great Vibes', cursive; font-size: 20px; color: #E3B26B; margin-top: 2px">speakeasy</span>
+</div>
+<p style="margin: 0">Calle 70A #10-46, Quinta Camacho, Bogotá · +57 315 229 8449</p>
+<p style="margin: 6px 0 0"><a href="https://www.instagram.com/aperitivo.speakeasy/">Instagram</a> · <a href="https://wa.me/573152298449">WhatsApp</a></p>
+</footer>
+
+</div>
+<script>
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:rm?'instant':'smooth',block:'start'});}));
+const box=document.querySelector('[data-if="open"]');box.hidden=true;const b=document.querySelector('#carta button');b.setAttribute('aria-expanded','false');
+b.addEventListener('click',()=>{const o=box.hidden;box.hidden=!o;b.setAttribute('aria-expanded',String(o));b.textContent=o?'Cerrar la carta':'Ver la carta';b.style.background=o?'transparent':'#8E3B2A';b.style.color=o?'#8E3B2A':'#FBF3E4';});
+</script>
+</body>
+</html>
