@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nueve restaurante · Concepto de rediseño</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Concepto de rediseño web para Nueve restaurante, Quinta Camacho, Bogotá.">
+<style>
+html,body{background:#F3EDE4;margin:0}
+@font-face{font-family:Fraunces;font-weight:500;src:url(fonts/fraunces-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fraunces;font-weight:500;font-style:italic;src:url(fonts/fraunces-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:500;src:url(fonts/archivo-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-latin-600-normal.woff2) format("woff2");font-display:swap}
+:root{--paper:#F3EDE4;--linen:#E9E0D2;--wine:#6A1F2B;--wine2:#541722;--ink:#1B2333;--muted:#5A5650;--cream:#F6EFE6}
+*{box-sizing:border-box}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--ink);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.015em}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.banner{background:var(--ink);color:#E8E2D8;font-size:13px;text-align:center;padding:8px 16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-weight:500;font-size:30px;letter-spacing:.02em;color:var(--ink)}
+nav{display:flex;align-items:center;gap:26px;font-size:15px}
+nav a.l{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--muted)}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid transparent;transition:transform 160ms cubic-bezier(.23,1,.32,1),background-color 160ms ease}
+.btn:active{transform:scale(.97)}
+.btn-wine{background:var(--wine);color:#FBF3EC}.btn-wine:hover{background:var(--wine2)}
+.btn-line{border-color:var(--ink);color:var(--ink)}.btn-line:hover{background:var(--linen)}
+.btn-cream{background:var(--cream);color:var(--wine)}.btn-cream:hover{background:#fff}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.kicker{font-family:Fraunces,serif;font-style:italic;font-weight:500;font-size:22px;color:var(--wine);margin:0 0 12px}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding:36px 0 64px}
+.hero h1{font-size:clamp(44px,6.2vw,84px);line-height:1.02}
+.hero p.sub{margin:24px 0 0;max-width:480px;font-size:19px;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.bowl{position:relative;max-width:440px;margin-left:auto}
+.bowl .disc{aspect-ratio:1;border-radius:50%;background:var(--wine);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.bowl img{width:84%;aspect-ratio:1/1;object-fit:cover;border-radius:0 0 999px 999px;margin-bottom:9%;border:8px solid var(--cream);border-top:0}
+.bowl .tag{position:absolute;left:-10px;top:12%;background:var(--cream);border:1px solid rgba(27,35,51,.15);border-radius:999px;padding:8px 16px;font-family:Fraunces,serif;font-style:italic;font-size:18px;color:var(--wine)}
+
+.days{border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);overflow:hidden;white-space:nowrap;font-family:Fraunces,serif;font-weight:500;font-size:20px;letter-spacing:.12em;color:var(--ink);padding:12px 0}
+.days span{display:inline-block;padding-right:40px}
+.days .w{color:var(--wine)}
+@media (prefers-reduced-motion:no-preference){
+ .days div{display:inline-block;animation:slide 40s linear infinite}
+ @keyframes slide{to{transform:translateX(-50%)}}
+ .rise>*{animation:rise .8s cubic-bezier(.23,1,.32,1) both}.rise>*:nth-child(2){animation-delay:.1s}.rise>*:nth-child(3){animation-delay:.2s}.rise>*:nth-child(4){animation-delay:.3s}
+ @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+ .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease-out,transform .7s cubic-bezier(.23,1,.32,1)}
+ .js .reveal.in{opacity:1;transform:none}
+}
+
+.chapter{padding:100px 0}
+h2{font-size:clamp(36px,4.6vw,58px);line-height:1.05}
+.lead{font-size:19px;color:var(--muted);max-width:560px;margin:18px 0 0}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.dish img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.dish p{margin:14px 0 0;font-family:Fraunces,serif;font-weight:500;font-size:20px;line-height:1.3}
+.dish small{display:block;margin-top:6px;font-family:Archivo,sans-serif;font-size:14px;color:var(--muted)}
+.note{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;border-top:1px solid rgba(27,35,51,.18);padding-top:28px}
+.note p{margin:0;font-size:17px;color:var(--muted);flex:1 1 320px}
+
+.chef{background:var(--ink);color:#E8E2D8}
+.chef .grid{display:grid;grid-template-columns:5fr 6fr;gap:64px;align-items:center}
+.chef h2{color:#FBF3EC}
+.chef .kicker{color:#D9A9AF}
+.chef .lead{color:#C9C3B8}
+.quote{font-family:Fraunces,serif;font-weight:600;font-size:clamp(46px,6vw,80px);line-height:.98;color:#FBF3EC}
+.quote em{display:block;font-style:italic;font-weight:500;color:#D9A9AF}
+
+.vinos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+.vinos div{background:var(--linen);border-radius:4px;padding:36px}
+.vinos strong{display:block;font-family:Fraunces,serif;font-weight:600;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--wine)}
+.vinos p{margin:12px 0 0;font-size:17px;color:var(--muted)}
+
+.casa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:center}
+.casa .ph{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.casa .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+
+.visit{background:var(--wine);color:var(--cream)}
+.visit .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:start}
+.visit h2{color:#FBF3EC}
+.visit ul{list-style:none;margin:0;padding:0}
+.visit li{border-top:1px solid rgba(246,239,230,.25);padding:14px 0;display:flex;gap:18px;flex-wrap:wrap}
+.visit li span{width:150px;color:#E3C4C8;font-size:15px}
+.visit li a{text-underline-offset:4px;text-decoration-color:rgba(246,239,230,.4)}
+footer{padding:40px 0 52px;font-size:14px;color:#E3C4C8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(246,239,230,.2);margin-top:72px}
+
+@media (max-width:860px){
+ .wrap{padding:0 20px}
+ nav a.l{display:none}
+ .hero,.chef .grid,.casa,.visit .grid{grid-template-columns:1fr;gap:40px}
+ .bowl{max-width:320px;margin:0 auto}
+ .board{grid-template-columns:1fr;gap:36px}
+ .vinos{grid-template-columns:1fr}
+ .chapter{padding:72px 0}
+ .visit li span{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="banner">Concepto de rediseño por Isabella Naranjo · propuesta para Nueve restaurante · no es el sitio oficial</div>
+
+<div class="wrap">
+<header>
+ <a class="logo" href="#top" aria-label="Nueve restaurante, inicio">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#6A1F2B"/><path d="M8 15h18a9 9 0 0 1-18 0z" fill="#F6EFE6"/></svg>nueve</a>
+ <nav aria-label="Principal">
+  <a class="l" href="#cocina">La cocina</a>
+  <a class="l" href="#chef">El chef</a>
+  <a class="l" href="#vinos">Vinos</a>
+  <a class="l" href="#visitanos">Visítanos</a>
+  <a class="btn btn-wine" href="https://nueve.precompro.com/select">Reservar</a>
+ </nav>
+</header>
+
+<section class="hero" id="top">
+ <div class="rise">
+  <p class="kicker">Restaurante a puerta cerrada · Quinta Camacho</p>
+  <h1>Cocina contemporánea con producto colombiano.</h1>
+  <p class="sub">La cocina del chef Pedro Escobar, con un menú que cambia seguido y más de 170 referencias de vino por copa.</p>
+  <div class="cta">
+   <a class="btn btn-wine" href="https://nueve.precompro.com/select">Reservar una mesa</a>
+   <a class="btn btn-line" href="https://wa.me/573154550111">Escribir por WhatsApp</a>
+  </div>
+ </div>
+ <div class="bowl">
+  <div class="disc"><img src="img/casa.jpg" alt="Arroz, empanadas y postres de Nueve servidos en la mesa"></div>
+  <span class="tag">Calle 70A #10a-18</span>
+ </div>
+</section>
+</div>
+
+<div class="days" aria-hidden="true"><div>
+ <span>LUNES</span><span>MARTES</span><span class="w">MIÉRCOLES</span><span>JUEVES</span><span>VIERNES</span><span class="w">SÁBADO</span><span>DOMINGO</span>
+ <span>LUNES</span><span>MARTES</span><span class="w">MIÉRCOLES</span><span>JUEVES</span><span>VIERNES</span><span class="w">SÁBADO</span><span>DOMINGO</span>
+</div></div>
+
+<section class="chapter" id="cocina">
+ <div class="wrap">
+  <p class="kicker">La cocina</p>
+  <h2>Lo que está saliendo de la cocina.</h2>
+  <p class="lead">El menú cambia seguido. Estos son algunos de los platos que hemos compartido últimamente.</p>
+  <div class="board">
+   <figure class="dish reveal" style="margin:0"><img src="img/tostadas.jpg" alt="Tostadas con pimiento rojo y salsa"><p>Al carbón, salsa choron y ají topito encurtido</p></figure>
+   <figure class="dish reveal" style="margin:0"><img src="img/cordero.jpg" alt="Costillas a la parrilla con cogollo"><p>Cogollo a la parrilla, queso Paipa ahumado y vinagreta de tahini</p></figure>
+   <figure class="dish reveal" style="margin:0"><img src="img/donut.jpg" alt="Donut de morcilla glaseado"><p>Donut de morcilla hecha en casa, glaseado de suero y tabasco<small>Muy pronto en la carta</small></p></figure>
+  </div>
+  <div class="note"><p>¿Quieres saber qué hay hoy? Pregúntanos por WhatsApp antes de venir.</p><a class="btn btn-line" href="https://wa.me/573154550111">Preguntar el menú de hoy</a></div>
+ </div>
+</section>
+
+<section class="chapter chef" id="chef">
+ <div class="wrap grid">
+  <p class="quote reveal">De abogado<em>a cocinero.</em></p>
+  <div>
+   <p class="kicker">El chef</p>
+   <h2>Pedro Escobar, al frente de Nueve.</h2>
+   <p class="lead">Una cocina de autor en una casa tradicional de Quinta Camacho, con platos pequeños para compartir y producto local.</p>
+  </div>
+ </div>
+</section>
+
+<section class="chapter" id="vinos">
+ <div class="wrap">
+  <p class="kicker">Vinos y bar</p>
+  <h2>Una copa distinta en cada visita.</h2>
+  <div class="vinos">
+   <div class="reveal"><strong>+170</strong><p>Referencias de vino por copa, para probar sin abrir una botella.</p></div>
+   <div class="reveal"><strong>Ocho y cuarto</strong><p>El bar que vive dentro de la casa, para antes o después de la cena.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter" style="padding-top:0">
+ <div class="wrap casa">
+  <div class="ph">
+   <img class="reveal" src="img/arroz.jpg" alt="Lienzo pintado a mano en la pared de Nueve con los días de la semana y la frase arroz con huevo frito">
+   <img class="reveal" src="img/cordero.jpg" alt="Costillas a la parrilla con cogollo">
+  </div>
+  <div>
+   <p class="kicker">La casa</p>
+   <h2>Una casa a puerta cerrada.</h2>
+   <p class="lead">Nueve funciona en una casa tradicional de Quinta Camacho, con mesas para compartir platos pequeños y una buena copa.</p>
+   <div class="cta"><a class="btn btn-wine" href="https://nueve.precompro.com/select">Reservar una mesa</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="chapter visit" id="visitanos">
+ <div class="wrap">
+  <div class="grid">
+   <div>
+    <p class="kicker" style="color:#E3C4C8">Visítanos</p>
+    <h2>Calle 70A #10a-18, Quinta Camacho.</h2>
+    <div class="cta"><a class="btn btn-cream" href="https://www.google.com/maps/search/?api=1&amp;query=Nueve+restaurante+Calle+70A+10a-18+Bogota">Abrir en Google Maps</a></div>
+   </div>
+   <ul>
+    <li><span>Reservas en línea</span><a href="https://nueve.precompro.com/select">nueve.precompro.com</a></li>
+    <li><span>Teléfono de reservas</span><a href="tel:+576015691348">(601) 569 1348</a></li>
+    <li><span>Celular y WhatsApp</span><a href="https://wa.me/573154550111">315 455 0111</a></li>
+    <li><span>Instagram</span><a href="https://www.instagram.com/nueve_rest/">@nueve_rest</a></li>
+   </ul>
+  </div>
+  <footer><span>Nueve restaurante · Quinta Camacho, Bogotá</span><span>Concepto de rediseño por Isabella Naranjo</span></footer>
+ </div>
+</section>
+
+<script>
+document.documentElement.classList.add('js');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:rm?'instant':'smooth',block:'start'});}));
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*110);io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
