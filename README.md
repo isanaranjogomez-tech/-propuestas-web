@@ -9,3 +9,5 @@ Conceptos de rediseño web por Isabella Naranjo.
 - `siga/` — siga restaurante · bar
 - `sauvage/` — Sauvage Restaurante & Cocktail Bar
 - `santa-juana/` — Santa Juana Gastrobar
+- **la-fioreria/** — La Fioreria (floristería, bodas y eventos): el ramo se arma con el scroll
+- **beale/** — Bealé Pâtisserie: el merengón-pavlova se arma con el scroll
