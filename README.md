@@ -1,6 +1,6 @@
 # Propuestas web
 
-Conceptos de rediseño web por Isabella Naranjo.
+Conceptos de rediseño web por Lizar Studio.
 
 - `lavanda/` — Lavanda Bistro & Wine Bar
 - `la-herencia/` — Restaurante La Herencia
